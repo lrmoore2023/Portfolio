@@ -1,6 +1,6 @@
 # Liam Moore â€” Portfolio
 
-Single-page portfolio. Vite + GSAP (ScrollTrigger, Flip) + Three.js + Lenis, PP Neue Montreal self-hosted.
+Single-page portfolio (creative technology and AI research). Vite + GSAP (ScrollTrigger, Flip) + Three.js + Lenis, PP Neue Montreal self-hosted.
 
 ## Develop
 
@@ -35,3 +35,17 @@ Deploy by pointing any static host (Netlify, Vercel, GitHub Pages) at `dist/` â€
 | `src/js/cursor.js` | custom cursor dot (fine pointers only) |
 
 All motion respects `prefers-reduced-motion`.
+
+## Research case studies
+
+Three cases (`case-resize`, `case-artist-lora`, `case-minimax`) are authored as `<template>` blocks in `index.html` like the others, styled in `src/styles/cases.css`, and driven by `src/js/case-resize.js`, `case-audio.js` and `case-minimax.js`.
+
+Their media is generated from raw working folders that live outside this repo:
+
+```sh
+node scripts/build-case-assets.mjs        # WebP renders + 30 s AAC excerpts + audio manifest (RAW_ROOT defaults to ..)
+node scripts/capture-covers.mjs           # cover loops from the ?cover=<name> dev harness (needs `npm run dev`)
+node scripts/verify-cases.mjs --demo      # screenshot sweep into scripts/shots/
+```
+
+To add or swap an audio example, edit the `SETS` list in `scripts/build-case-assets.mjs` and re-run it with `audio`; the players are built from `public/projects/artist-lora/manifest.json`.

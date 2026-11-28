@@ -1,6 +1,9 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { initRadarCase } from './case-radar.js'
+import { initResizeCase } from './case-resize.js'
+import { initAudioCase } from './case-audio.js'
+import { initMinimaxCase } from './case-minimax.js'
 
 // Long-form case-study mode for the project overlay. Rich content is authored
 // as an inert <template> in index.html and cloned into .pv-case when a project
@@ -61,6 +64,12 @@ export function initCaseStudy(panel, reducedMotion) {
   rules.push(...initDrift(panel, reducedMotion))
   rules.push(...initStats(panel, reducedMotion, observers))
   const radar = initRadarCase(panel, reducedMotion, observers)
+  // research cases — each no-ops unless its hook element is in the panel
+  const widgets = [
+    initResizeCase(panel, reducedMotion),
+    initAudioCase(panel),
+    initMinimaxCase(panel, reducedMotion, observers),
+  ]
   initWayfinder(panel, observers)
 
   // reading progress line, scaled to the panel's own scroll
@@ -84,6 +93,7 @@ export function initCaseStudy(panel, reducedMotion) {
       observers.forEach((o) => o.disconnect())
       rules.forEach((t) => { t.scrollTrigger?.kill(); t.kill() })
       radar.destroy()
+      widgets.forEach((w) => w.destroy())
       if (onScroll) {
         panel.removeEventListener('scroll', onScroll)
         progress.style.transform = 'scaleX(0)'

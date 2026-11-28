@@ -23,6 +23,9 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).has('radar-cover
   // alone and exposes deterministic frame seeking for the capture script
   // (scripts/capture-cover.mjs). Dev-only — never part of a build.
   initRadarCoverHarness()
+} else if (import.meta.env.DEV && new URLSearchParams(location.search).has('cover')) {
+  // same idea for the research-case covers (scripts/capture-covers.mjs)
+  initCoverHarness(new URLSearchParams(location.search).get('cover'))
 } else if (WIP_MODE) {
   initWipGate(reducedMotion)
 } else {
@@ -37,6 +40,15 @@ async function initRadarCoverHarness() {
   scene.setProgress(0.65)
   scene.seek(0)
   window.__radarSeek = (t) => { scene.seek(t); return true }
+}
+
+async function initCoverHarness(name) {
+  document.body.innerHTML = '<canvas width="1600" height="900" style="position:fixed;inset:0;width:100%;height:100%"></canvas>'
+  const { drawCover } = await import('./js/cover-scenes.js')
+  const canvas = document.querySelector('canvas')
+  await document.fonts.ready
+  drawCover(canvas, name, 0)
+  window.__coverSeek = (t) => { drawCover(canvas, name, t); return true }
 }
 
 function initSite(reducedMotion) {

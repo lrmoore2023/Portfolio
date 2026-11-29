@@ -123,7 +123,7 @@
             data-role="Research Lead, Experiment Design, Evaluation"
             data-stack="Stable Audio 3 — LoRA — MERT — CLAP — Blind A/B"
             data-case="case-artist-lora"
-            data-description="Four months asking one question: what controls how well a small adapter captures an artist&rsquo;s sound? Eighteen artists, ten ablations, preregistered analysis and blind listening tests.">
+            data-description="Research into what controls how well a LoRA captures an artist&rsquo;s sound on Stable Audio 3. Eighteen artists, ten training ablations and blind listening tests.">
           <div class="cover c-lora"><div class="cover-media"><div class="cover-art"><video class="cover-video" width="1600" height="900" muted loop playsinline preload="none" poster="/projects/artist-lora/cover-poster.webp" data-src="/projects/artist-lora/cover.mp4" aria-hidden="true"></video></div></div><span class="cover-num" aria-hidden="true">03</span></div>
           <div class="project-meta">
             <h3 class="project-title">Artist LoRAs on Stable Audio 3</h3>
@@ -155,7 +155,7 @@
             data-role="Architecture, Verification, Deployment"
             data-stack="PyTorch — Ulysses — NCCL — cuDNN — ComfyUI — Slurm"
             data-case="case-minimax"
-            data-description="A 15-second video model that took 20.7 minutes per clip, split across eight GPUs inside the stock ComfyUI interface. 10.5&times; faster, with every parallel path verified bit-identical to the single-GPU result.">
+            data-description="MiniMax-H3 took 20.7 minutes to generate a 15-second video on one GPU. This project splits the work across eight GPUs inside the standard ComfyUI interface, making it 10.5&times; faster with output identical to the single-GPU result.">
           <div class="cover c-minimax"><div class="cover-media"><div class="cover-art"><video class="cover-video" width="1600" height="900" muted loop playsinline preload="none" poster="/projects/minimax/cover-poster.webp" data-src="/projects/minimax/cover.mp4" aria-hidden="true"></video></div></div><span class="cover-num" aria-hidden="true">05</span></div>
           <div class="project-meta">
             <h3 class="project-title">MiniMax-H3 on Eight GPUs</h3>
@@ -960,14 +960,15 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-lede">A LoRA is a few megabytes of weights that teach a music model one artist&rsquo;s sound. Some artists take to it in minutes. Others never quite arrive.</p>
-          <p class="cs-body">Over four months I ran the programme that asked why. It started with one guitarist and one variable at a time, grew into a preregistered study across eighteen artists, and ended in a matrix of training ablations judged by ear as well as by metric.</p>
+          <p class="cs-lede">A LoRA is a small set of extra weights that teaches a music model one artist&rsquo;s sound. Some artists are captured well after a short training run. Others are not, even after a long one.</p>
+          <p class="cs-body">This research set out to find what causes the difference. It began with one guitarist and one training setting changed at a time, grew into a study of eighteen artists with the analysis plan fixed in advance, and finished with a set of training ablations checked by listening as well as by measurement.</p>
+          <p class="cs-body">Each adapter is scored by generating clips with and without it and comparing both to the artist&rsquo;s real recordings. The capture score is the share of the gap between the base model and the artist that the adapter closes, so 0 is the base model and 1 is the artist.</p>
         </div>
         <dl class="cs-col-side cs-spec cs-reveal">
           <div><dt>Model</dt><dd>Stable Audio 3, Medium and Large</dd></div>
           <div><dt>Ranks</dt><dd>2 to 128</dd></div>
-          <div><dt>Measure</dt><dd>Share of the base-to-artist timbre gap closed</dd></div>
-          <div><dt>Checks</dt><dd>Preregistration, bootstrap intervals, blind A/B</dd></div>
+          <div><dt>Measure</dt><dd>Capture score, 0 to 1</dd></div>
+          <div><dt>Checks</dt><dd>Analysis plan fixed in advance, blind A/B listening</dd></div>
         </dl>
       </div>
     </section>
@@ -976,7 +977,7 @@
       <div class="cs-stats">
         <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>18</span><span class="cs-stat-l">Artists in the study</span></div>
         <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>10</span><span class="cs-stat-l">Training ablations</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n">22<sup>/23</sup></span><span class="cs-stat-l">Blind verdicts the metric called</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n">22<sup>/23</sup></span><span class="cs-stat-l">Blind listening results the score agreed with</span></div>
       </div>
     </section>
 
@@ -987,7 +988,7 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Every clip below is generated. Each comes from the same base model with a different adapter attached, prompted with the adapter&rsquo;s trigger phrase and a plain description.</p>
+          <p class="cs-body">Every clip below is generated. Each one uses the same base model with a different artist&rsquo;s adapter attached, and a prompt made of the adapter&rsquo;s trigger phrase plus a plain description.</p>
         </div>
       </div>
       <div class="cs-au-gallery cs-reveal" data-au="gallery"></div>
@@ -1000,16 +1001,16 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Same prompt, same seed, one variable moved. Switch between variants while a clip plays and the playhead holds its place, so the difference is the only thing that changes.</p>
+          <p class="cs-body">Each set uses the same prompt and seed and changes one training setting. Switching variants while a clip plays keeps the playhead in place, so the versions can be compared at the same moment.</p>
         </div>
       </div>
       <div class="cs-au-sets" data-au="ablations">
-        <article class="cs-au-set cs-reveal" data-au-set="a-onoff"><header><span class="cs-detail-i">A</span><h5>Adapter off, adapter on</h5><p>The baseline comparison. In blind tests listeners picked the adapter as closer to the artist 19 times in 20.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-rank"><header><span class="cs-detail-i">B</span><h5>Rank</h5><p>Capacity. A broad catalogue keeps improving as rank grows; rank 64 beat rank 8 in 16 of 20 blind pairs.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-alpha"><header><span class="cs-detail-i">C</span><h5>Alpha</h5><p>How hard the adapter pushes on the base model, swept from 4 to 128 at a fixed rank of 32.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-lr"><header><span class="cs-detail-i">D</span><h5>Learning rate</h5><p>Four rates, each heard at 15,000 steps. A fifth, 1e-3, diverged in training and was dropped.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-steps"><header><span class="cs-detail-i">E</span><h5>Training steps</h5><p>One run, four checkpoints. In the pilot, blind listeners couldn&rsquo;t tell step 9,000 from step 3,500.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-ema"><header><span class="cs-detail-i">F</span><h5>EMA</h5><p>Averaging the adapter weights during training. In loss terms it was a wash, every difference within &plusmn;0.04.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-onoff"><header><span class="cs-detail-i">A</span><h5>Adapter off, adapter on</h5><p>The same prompt and seed with the adapter switched off and on. In blind tests listeners picked the adapter version as closer to the artist 19 times in 20.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-rank"><header><span class="cs-detail-i">B</span><h5>Rank</h5><p>Rank sets how much the adapter can learn. For an artist with a varied catalogue, results keep improving as rank grows, and rank 64 beat rank 8 in 16 of 20 blind pairs.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-alpha"><header><span class="cs-detail-i">C</span><h5>Alpha</h5><p>Alpha sets how strongly the adapter is applied to the base model. Here it is swept from 4 to 128 at a fixed rank of 32.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-lr"><header><span class="cs-detail-i">D</span><h5>Learning rate</h5><p>Four learning rates, each heard at 15,000 steps. A fifth, 1e-3, diverged during training and was dropped.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-steps"><header><span class="cs-detail-i">E</span><h5>Training steps</h5><p>One training run heard at four checkpoints. In the pilot, blind listeners could not tell step 9,000 from step 3,500.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-ema"><header><span class="cs-detail-i">F</span><h5>EMA</h5><p>EMA averages the adapter weights over the course of training. It made no measurable difference to the training loss.</p></header></article>
       </div>
     </section>
 
@@ -1020,8 +1021,8 @@
       <p class="cs-statement cs-statement--wide cs-reveal">The rank an adapter needs depends on how varied the catalogue is, <em>not on how many tracks it has.</em></p>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
-          <p class="cs-body">Across eighteen artists, the diversity of an artist&rsquo;s own recordings predicted how well a LoRA would capture them before any training ran (&beta;&nbsp;=&nbsp;&minus;0.131, p&nbsp;&lt;&nbsp;0.0001). Track count had no effect at all (p&nbsp;=&nbsp;0.86): ten tracks did as well as a hundred.</p>
-          <p class="cs-body">Rank follows from that. A coherent catalogue is captured at rank 4. A broad one needs every bit of capacity it can get.</p>
+          <p class="cs-body">Across eighteen artists, how varied an artist&rsquo;s own recordings are predicted how well a LoRA would capture them, before any training ran. The number of tracks had no measurable effect, and ten tracks did as well as a hundred.</p>
+          <p class="cs-body">The rank needed follows from that. A consistent catalogue is captured at rank 4. A varied one keeps improving as rank is raised.</p>
         </div>
         <figure class="cs-chart-wrap cs-reveal">
           <p class="cs-chart-title">Capture score by rank &mdash; 0 is the base model, 1 is the artist</p>
@@ -1079,8 +1080,8 @@
       </div>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
-          <p class="cs-body">The pilot suggested an artist&rsquo;s timbre sat in the late layers. The larger study overturned it. At matched parameter count, depth made no difference; what mattered was cross-attention, the place where the prompt meets the audio.</p>
-          <p class="cs-body">Which means the caption is a key. Remove the trigger word and most of the captured style goes with it.</p>
+          <p class="cs-body">The pilot suggested an artist&rsquo;s timbre was learned in the later layers of the model. The larger study did not support that. With the number of trained parameters held equal, layer depth made no difference. What mattered was training the cross-attention layers, where the text prompt conditions the audio.</p>
+          <p class="cs-body">This ties the learned style to the prompt. Without the trigger word, most of the captured style is lost.</p>
         </div>
         <div class="cs-chart-wrap">
           <p class="cs-chart-title cs-reveal">Capture score when the LoRA touches only&hellip;</p>
@@ -1100,7 +1101,7 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Randomised sides, attention-check decoys and a decision rule written down before listening. The two rows at the bottom are the useful ones: an early 11-of-12 result turned out to be position bias, and disappeared when the sides were shuffled.</p>
+          <p class="cs-body">Each test used randomised left and right sides, decoy pairs to check attention, and a decision rule written down before listening. The row for step 9,000 against step 3,500 shows why the shuffling matters. An early result of 11 of 12 turned out to be a bias toward one side, and it disappeared once the sides were shuffled.</p>
         </div>
       </div>
       <p class="cs-chart-title cs-chart-title--gap cs-reveal">Share of pairs preferring the first-named arm, with 95% intervals</p>
@@ -1124,8 +1125,8 @@
       <p class="cs-statement cs-reveal">Adapters that capture more of an artist <em>also copy more of the training audio.</em></p>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
-          <p class="cs-body">As an adapter gets better at an artist, its outputs drift toward specific training tracks. Five different regularisers failed to separate the two. A sixth looked like a fix until a four-seed re-run, and I retracted it.</p>
-          <p class="cs-body">The only reliable control is restraint: modest rank, and stopping at the plateau.</p>
+          <p class="cs-body">As an adapter captures more of an artist, its outputs move closer to specific training tracks. Five regularisation methods failed to separate the two effects. A sixth appeared to work until it was re-run with four seeds, and that result was withdrawn.</p>
+          <p class="cs-body">The only reliable controls found were a modest rank and stopping training once the capture score levels off.</p>
         </div>
         <figure class="cs-chart-wrap cs-reveal">
           <p class="cs-chart-title">Similarity to the nearest training track</p>
@@ -1190,14 +1191,14 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-lede">A fifteen-second clip took twenty minutes, on the fastest GPU you can rent.</p>
-          <p class="cs-body">MiniMax-H3 treats a video as one sequence of 109,762 tokens and runs attention across all of it, twenty times per clip. On a single H200 that is a minute per step. The team iterating on it in ComfyUI got three tries an hour.</p>
+          <p class="cs-lede">A fifteen-second clip took twenty minutes to generate on a single H200 GPU.</p>
+          <p class="cs-body">MiniMax-H3 treats a video as one sequence of 109,762 tokens and runs attention across all of it at each of twenty sampling steps. On one H200 a step takes about a minute, so the team working with the model in ComfyUI could generate about three clips an hour.</p>
         </div>
         <dl class="cs-col-side cs-spec cs-reveal">
           <div><dt>Clip</dt><dd>1344&times;768, 362 frames</dd></div>
           <div><dt>Sequence</dt><dd>109,762 tokens</dd></div>
           <div><dt>Hardware</dt><dd>8 &times; H200</dd></div>
-          <div><dt>Constraint</dt><dd>Same UI, same workflows, same pixels</dd></div>
+          <div><dt>Constraint</dt><dd>Same interface, same workflows, identical output</dd></div>
         </dl>
       </div>
     </section>
@@ -1205,15 +1206,15 @@
     <section class="cs-section">
       <div class="cs-stats">
         <div class="cs-stat cs-reveal"><span class="cs-stat-n">10.5<sup>&times;</sup></span><span class="cs-stat-l">Faster per clip</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>08</span><span class="cs-stat-l">GPUs, one Generate button</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>08</span><span class="cs-stat-l">GPUs behind the normal Generate button</span></div>
         <div class="cs-stat cs-reveal"><span class="cs-stat-n">0<sup>.000000</sup></span><span class="cs-stat-l">Max difference from one GPU</span></div>
       </div>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">02 — The Race</span>
-        <h4 class="cs-h">Twenty minutes to under two</h4>
+        <span class="cs-kicker">02 — Speed</span>
+        <h4 class="cs-h">From 20.7 minutes to 1.9</h4>
       </div>
       <figure class="cs-race cs-reveal" data-race>
         <div class="cs-race-head"><span>Sampling time for one clip</span><button class="cs-link" type="button" data-race-again data-cursor>Run again</button></div>
@@ -1230,13 +1231,13 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">03 — How</span>
-        <h4 class="cs-h">Split the sequence, not the model</h4>
+        <span class="cs-kicker">03 — How It Works</span>
+        <h4 class="cs-h">Each GPU takes a slice of the sequence</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Splitting attention by head across GPUs stalls at about nine seconds a step, because every card still holds the whole sequence. Ulysses sequence parallelism gives each GPU one slice of the tokens instead, trades them for a slice of the heads just before attention, and trades back after. The maths is unchanged; only where it runs moves.</p>
-          <p class="cs-body">A persistent daemon keeps seven GPUs warm with the model loaded. ComfyUI&rsquo;s sampler hands work to it only when the model is MiniMax-H3 and the daemon is healthy, and falls back to the normal path otherwise.</p>
+          <p class="cs-body">The first attempt split attention by head across GPUs. It stalled at about nine seconds a step, because every GPU still had to hold the whole sequence. The final version uses Ulysses sequence parallelism. Each GPU holds one slice of the tokens. Just before attention the GPUs exchange data so that each holds every token for a slice of the heads, and afterwards they exchange back. The calculation is the same as on one GPU, only spread across eight.</p>
+          <p class="cs-body">A background process keeps seven of the GPUs loaded with the model between runs. ComfyUI&rsquo;s sampler sends work to it only when the model is MiniMax-H3 and the process is healthy, and otherwise runs the normal single-GPU path.</p>
         </div>
         <div class="cs-col-side cs-reveal">
           <ol class="cs-pipeline cs-pipeline--flush">
@@ -1277,8 +1278,8 @@
           </table>
         </div>
         <div class="cs-col-side cs-reveal">
-          <p class="cs-body">Every change had to match a single-GPU reference exactly before it shipped. The gate caught a decode override that silently never installed, and LoRAs that would have been dropped on the remote path.</p>
-          <p class="cs-body">It is also why the fastest kernel stayed opt-in. It was 13% quicker and produced a different video, so it lost.</p>
+          <p class="cs-body">Every change had to match a single-GPU reference exactly before it was used. That check caught two problems, a decode setting that was never actually applied and LoRAs that would have been dropped when work went to the other GPUs.</p>
+          <p class="cs-body">It is also why the fastest attention kernel is off by default. It was 13% faster but produced a different video.</p>
         </div>
       </div>
     </section>
@@ -1286,18 +1287,18 @@
     <section class="cs-section">
       <div class="cs-head cs-reveal">
         <span class="cs-kicker">05 — The Bug</span>
-        <h4 class="cs-h">It looked like bad hardware</h4>
+        <h4 class="cs-h">Sessions crashed a minute after launch</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Sessions died about a minute after launch, on some nodes and not others. A file watcher found the cause: a system process was clearing the job&rsquo;s shared memory eleven to sixteen seconds after every start, underneath a daemon that had already mounted it. The fix was to wait out the sweep, then mount.</p>
+          <p class="cs-body">Sessions crashed about a minute after launch, on some nodes and not others, which first looked like faulty hardware. Watching the filesystem showed the cause. A system process cleared the job&rsquo;s shared memory eleven to sixteen seconds after every start, after the background process had already mounted it. The fix was to wait for that clean-up to finish before mounting.</p>
         </div>
       </div>
       <ol class="cs-tl cs-reveal">
         <li style="--t:0"><span>0 s</span>Job starts</li>
         <li style="--t:.15" class="is-hit"><span>11&ndash;16 s</span>Shared memory swept</li>
         <li style="--t:.78"><span>70 s</span>File not found</li>
-        <li style="--t:1" class="is-fix"><span>90 s</span>Fix: settle, then mount</li>
+        <li style="--t:1" class="is-fix"><span>90 s</span>Fix. Wait, then mount</li>
       </ol>
     </section>
 

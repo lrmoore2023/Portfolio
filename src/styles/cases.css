@@ -423,6 +423,36 @@
 .cs-au-set header h5 { font-size: clamp(1.375rem, 2.2vw, 2rem); font-weight: 500; letter-spacing: -0.015em; text-transform: uppercase; }
 .cs-au-set header p { grid-column: 1 / -1; margin-top: 0.9rem; font-size: clamp(0.9375rem, 1.15vw, 1.0625rem); line-height: 1.55; color: var(--soft); max-width: 46ch; min-height: 4.65em; }
 
+.cs-au-vol {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.cs-au-vol + .cs-au-gallery, .cs-au-vol + .cs-au-sets { margin-top: 1rem; }
+.cs-au-vol output { width: 2ch; text-align: right; }
+.cs-au-vol input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: clamp(7rem, 14vw, 11rem);
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.cs-au-vol input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(to right, var(--fg) calc(var(--v, 0.5) * 100%), color-mix(in srgb, var(--fg) 28%, transparent) 0);
+}
+.cs-au-vol input::-moz-range-track { height: 1px; background: color-mix(in srgb, var(--fg) 28%, transparent); }
+.cs-au-vol input::-moz-range-progress { height: 1px; background: var(--fg); }
+.cs-au-vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem; background: var(--fg); border: none; border-radius: 0; }
+.cs-au-vol input::-moz-range-thumb { width: 0.6rem; height: 0.6rem; background: var(--fg); border: none; border-radius: 0; }
 .cs-au { border-top: 1px solid var(--rule); padding-block: 1.1rem 1.25rem; }
 .cs-au-set .cs-au { border-top: none; padding-bottom: 0; }
 .cs-au-top { display: flex; align-items: baseline; gap: 1.25rem; }

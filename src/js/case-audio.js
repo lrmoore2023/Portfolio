@@ -6,6 +6,8 @@
 // Switching variant keeps the playhead where it is, so the only thing that
 // changes is the variable under test. One player is audible at a time, audio
 // is fetched on first play only, and everything stops when the case closes.
+// Clips are loaded whole into blob URLs: the static host answers range
+// requests with a full 200, which leaves a streamed <audio> unseekable.
 const MANIFEST = '/projects/artist-lora/manifest.json'
 const ICONS = '<svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0.5v11l9.5-5.5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 0.5h3.2v11H1.5zM7.3 0.5h3.2v11H7.3z"/></svg>'
 
@@ -29,6 +31,39 @@ export function initAudioCase(panel) {
   const players = []
   let raf = 0
 
+  // whole-file blob URLs, one fetch per clip
+  const blobs = new Map()
+  const load = (src) => {
+    if (!blobs.has(src)) {
+      blobs.set(src, fetch(src, { signal: ac.signal }).then((r) => r.blob()).then((b) => URL.createObjectURL(b)))
+    }
+    return blobs.get(src)
+  }
+
+  // one volume for every player in the case, remembered per browser
+  let volume = 0.5
+  try { const v = parseFloat(localStorage.getItem('cs-au-volume')); if (v >= 0 && v <= 1) volume = v } catch { /* storage unavailable */ }
+  const sliders = []
+  function volumeControl(before) {
+    const el = document.createElement('label')
+    el.className = 'cs-au-vol'
+    el.innerHTML = `<span>Volume</span><input type="range" min="0" max="1" step="0.01" value="${volume}" aria-label="Volume" data-cursor><output>${Math.round(volume * 100)}</output>`
+    const input = el.querySelector('input')
+    sliders.push(el)
+    on(input, 'input', () => {
+      volume = parseFloat(input.value)
+      players.forEach((p) => { p.audio.volume = volume })
+      sliders.forEach((sl) => {
+        sl.querySelector('input').value = volume
+        sl.querySelector('output').textContent = Math.round(volume * 100)
+        sl.style.setProperty('--v', volume)
+      })
+      try { localStorage.setItem('cs-au-volume', String(volume)) } catch { /* storage unavailable */ }
+    })
+    el.style.setProperty('--v', volume)
+    before.parentNode.insertBefore(el, before)
+  }
+
   function build(entry, mount, { heading }) {
     const el = document.createElement('div')
     el.className = 'cs-au'
@@ -46,7 +81,8 @@ export function initAudioCase(panel) {
     mount.appendChild(el)
 
     const audio = new Audio()
-    audio.preload = 'none'
+    audio.preload = 'auto'
+    audio.volume = volume
     const p = { el, audio, entry, index: 0, wave: el.querySelector('.cs-au-wave'), time: el.querySelector('.cs-au-time') }
     players.push(p)
 
@@ -58,16 +94,29 @@ export function initAudioCase(panel) {
     }
     p.paint = paint
 
+    // point the element at variant i; resolves once it can be seeked
+    let ready = null
+    const use = (i) => {
+      const src = entry.variants[i].src
+      ready = load(src).then((url) => new Promise((res) => {
+        if (p.index !== i) return res()
+        if (audio.dataset.src === src && audio.readyState >= 1) return res()
+        audio.dataset.src = src
+        audio.addEventListener('loadedmetadata', () => res(), { once: true })
+        audio.src = url
+      }))
+      return ready
+    }
     const play = () => {
       players.forEach((o) => { if (o !== p) o.audio.pause() })
-      if (!audio.src) audio.src = entry.variants[p.index].src
-      audio.play().catch(() => {})
+      el.classList.add('is-playing')
+      ;(ready || use(p.index)).then(() => audio.play()).catch(() => el.classList.remove('is-playing'))
     }
     const seek = (t) => {
-      if (!audio.src) audio.src = entry.variants[p.index].src
-      const go = () => { audio.currentTime = Math.max(0, Math.min(entry.seconds - 0.05, t)); paint() }
-      if (audio.readyState >= 1) go()
-      else { audio.addEventListener('loadedmetadata', go, { once: true }); audio.load() }
+      const to = Math.max(0, Math.min(entry.seconds - 0.05, t))
+      // show the new position straight away, even while the clip loads
+      p.wave.style.setProperty('--p', to / entry.seconds)
+      ;(ready || use(p.index)).then(() => { audio.currentTime = to; paint() }).catch(() => {})
     }
 
     on(el.querySelector('.cs-au-play'), 'click', () => (audio.paused ? play() : audio.pause()))
@@ -105,8 +154,8 @@ export function initAudioCase(panel) {
           b.setAttribute('aria-pressed', k === i)
         })
         p.wave.innerHTML = waveSvg(entry.variants[i].peaks)
-        audio.src = entry.variants[i].src
-        audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; paint() }, { once: true })
+        audio.pause()
+        use(i).then(() => { if (p.index === i) { audio.currentTime = t; paint() } }).catch(() => {})
         play()
       })
     })
@@ -126,7 +175,9 @@ export function initAudioCase(panel) {
     .then((r) => r.json())
     .then((m) => {
       const gallery = panel.querySelector('[data-au="gallery"]')
-      if (gallery) m.gallery.forEach((e) => build(e, gallery, { heading: true }))
+      if (gallery) { volumeControl(gallery); m.gallery.forEach((e) => build(e, gallery, { heading: true })) }
+      const sets = panel.querySelector('.cs-au-sets')
+      if (sets) volumeControl(sets)
       m.ablations.forEach((e) => {
         const set = panel.querySelector(`[data-au-set="${e.id}"]`)
         if (set) build(e, set, { heading: false })
@@ -139,6 +190,7 @@ export function initAudioCase(panel) {
       ac.abort()
       cancelAnimationFrame(raf)
       players.forEach((p) => { p.audio.pause(); p.audio.removeAttribute('src'); p.audio.load() })
+      blobs.forEach((u) => u.then((url) => URL.revokeObjectURL(url)).catch(() => {}))
     },
   }
 }

@@ -960,16 +960,11 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-lede">A LoRA is a small set of extra weights that teaches a music model one artist&rsquo;s sound. Some artists are captured well after a short training run. Others are not, even after a long one.</p>
-          <p class="cs-body">This research set out to find what causes the difference. It began with a single artist and one training setting changed at a time, grew into a study of eighteen artists with the analysis plan fixed in advance, and finished with a set of training ablations checked by listening as well as by measurement.</p>
-          <p class="cs-body">Each LoRA is scored by generating clips with and without it and comparing both to the artist&rsquo;s real recordings. The capture score is the share of the gap between the base model and the artist that the LoRA closes, so 0 is the base model and 1 is the artist.</p>
+          <p class="cs-lede">How to train a LoRA to capture an artist or style with Stable Audio 3.</p>
+          <p class="cs-body">Initial training research and ablations across a set of eighteen different artists with diverse musical styles. Listening and final judgement were done by ear, backed up by metrics. Each LoRA was scored by generating clips with and without it and comparing both to the artist&rsquo;s real recordings.</p>
+          
         </div>
-        <dl class="cs-col-side cs-spec cs-reveal">
-          <div><dt>Model</dt><dd>Stable Audio 3, Medium and Large</dd></div>
-          <div><dt>Ranks</dt><dd>2 to 128</dd></div>
-          <div><dt>Measure</dt><dd>Capture score, 0 to 1</dd></div>
-          <div><dt>Checks</dt><dd>Analysis plan fixed in advance, blind A/B listening</dd></div>
-        </dl>
+        
       </div>
     </section>
 
@@ -1005,12 +1000,12 @@
         </div>
       </div>
       <div class="cs-au-sets" data-au="ablations">
-        <article class="cs-au-set cs-reveal" data-au-set="a-onoff"><header><span class="cs-detail-i">A</span><h5>LoRA off, LoRA on</h5><p>The same prompt and seed with the LoRA switched off and on. In blind tests listeners picked the LoRA version as closer to the artist 19 times in 20.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-onoff"><header><span class="cs-detail-i">A</span><h5>LoRA off, LoRA on</h5><p>The same prompt and seed with the LoRA switched off and on.</p></header></article>
         <article class="cs-au-set cs-reveal" data-au-set="a-rank"><header><span class="cs-detail-i">B</span><h5>Rank</h5><p>Rank sets how much the LoRA can learn. Higher ranks scored better on the capture metric, but by ear rank 32 was usually the preferred setting.</p></header></article>
         <article class="cs-au-set cs-reveal" data-au-set="a-alpha"><header><span class="cs-detail-i">C</span><h5>Alpha</h5><p>Alpha sets how strongly the LoRA is applied to the base model. Here it is swept from 4 to 128 at a fixed rank of 32.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-lr"><header><span class="cs-detail-i">D</span><h5>Learning rate</h5><p>Four learning rates, each heard at 15,000 steps. A fifth, 1e-3, diverged during training and was dropped.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-steps"><header><span class="cs-detail-i">E</span><h5>Training steps</h5><p>One training run heard at four checkpoints. In the pilot, blind listeners could not tell step 9,000 from step 3,500.</p></header></article>
-        <article class="cs-au-set cs-reveal" data-au-set="a-ema"><header><span class="cs-detail-i">F</span><h5>EMA</h5><p>EMA averages the LoRA weights over the course of training. It made no measurable difference to the training loss.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-lr"><header><span class="cs-detail-i">D</span><h5>Learning rate</h5><p>Four learning rates, each heard at 15,000 steps.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-steps"><header><span class="cs-detail-i">E</span><h5>Training steps</h5><p>One training run heard across four checkpoints.</p></header></article>
+        <article class="cs-au-set cs-reveal" data-au-set="a-ema"><header><span class="cs-detail-i">F</span><h5>EMA</h5><p>EMA averages the LoRA weights over the course of training.</p></header></article>
       </div>
     </section>
 
@@ -1026,7 +1021,7 @@
           
         </div>
         <div class="cs-chart-wrap">
-          <p class="cs-chart-title cs-reveal">Capture score when only these layers are trained</p>
+          <p class="cs-chart-title cs-reveal">Capture score when only these layers are trained (0 is the base model, 1 is the artist)</p>
         <div class="cs-bars  cs-reveal" role="img" aria-label="Capture score by which layers the LoRA trains">
           <div class="cs-bar is-top" title="Cross-attention: 0.89"><span class="cs-bar-l">Cross-attention</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.8870"></span></span><span class="cs-bar-v">0.89</span></div>
           <div class="cs-bar " title="Self-attention: 0.42"><span class="cs-bar-l">Self-attention</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.4200"></span></span><span class="cs-bar-v">0.42</span></div>

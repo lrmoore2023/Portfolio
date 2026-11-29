@@ -55,7 +55,7 @@ async function images() {
   // evidence sheets
   const hl = join(src, '00_highlights')
   const pick = (prefix) => join(hl, readdirSync(hl).find((f) => f.startsWith(prefix)))
-  total += await webp(pick('01_approach_ladder_filmstrip'), join(out, 'sheets', 'ladder.webp'), { width: 3320, quality: 82, cropTop: 140 })
+  total += await webp(pick('01_approach_ladder_filmstrip'), 'scripts/shots/ladder-sheet.webp', { width: 3320, quality: 82, cropTop: 140 })
   total += await webp(pick('11_lora_selfcorrect'), join(out, 'sheets', 'correction.webp'), { quality: 84, cropTop: 50, cropBottom: 8 })
   total += await webp(pick('20_a12_visref'), join(out, 'sheets', 'visref-a.webp'), { quality: 84, cropTop: 50, cropBottom: 8 })
   total += await webp(pick('26_a12_visref'), join(out, 'sheets', 'visref-b.webp'), { quality: 84, cropTop: 50, cropBottom: 8 })

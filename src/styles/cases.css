@@ -180,7 +180,7 @@
 .cs-link:first-child { margin-left: 0; }
 
 /* ============================================================
-   ONE AD, EVERY SIZE — the demo band
+   MEDIA RESIZING — the demo band
    Four screens in one fixed stage on an explicit ink ground.
    Lilac is the single accent and only ever means "selected".
    ============================================================ */
@@ -352,18 +352,35 @@
 .cs-rz-layers li.is-sel { color: var(--paper); box-shadow: inset 2px 0 0 var(--rz-accent); padding-left: 0.75rem; }
 .cs-rz-eye { background: none; border: none; color: inherit; font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.1em; padding: 0.25rem 0; }
 
-/* filmstrip — a wide evidence sheet scrubbed sideways */
-.cs-strip { margin-top: clamp(2rem, 5vh, 3.5rem); margin-inline: calc(-1 * var(--pad)); }
-.cs-strip figcaption { padding-inline: var(--pad); }
-.cs-strip-scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  background: #1E1E1E;
-  border-block: 1px solid var(--rule);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(245, 243, 244, 0.3) transparent;
+/* method comparison — the source ad beside six captioned results */
+.cs-ladder {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.66fr) repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: clamp(1.5rem, 3.5vh, 2.25rem);
+  align-items: start;
 }
-.pv-case .cs-strip-scroll img { width: auto; height: clamp(16rem, 46svh, 30rem); max-width: none; }
+.cs-ladder figure { margin: 0; }
+.cs-ladder-src { grid-row: 1 / span 2; }
+.pv-case .cs-ladder img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.pv-case .cs-ladder figcaption {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  margin-top: 0.75rem;
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--soft);
+  max-width: 34ch;
+}
+.pv-case .cs-ladder-src figcaption { display: block; font-size: 0.625rem; letter-spacing: var(--track); text-transform: uppercase; }
+.cs-ladder figcaption b { font-family: var(--mono); font-weight: 400; font-size: 0.75rem; line-height: 1.6; color: currentColor; opacity: 0.7; }
+.cs-ladder-note { margin-top: 1.5rem; font-size: 0.625rem; letter-spacing: var(--track); color: var(--soft); }
+
+/* problem section: keep the source ad about as tall as the copy beside it */
+.cs-rz-source { grid-column: 10 / span 3; }
 
 /* ============================================================
    ARTIST LORAS — comparison player
@@ -564,6 +581,9 @@
   .cs-chart-copy, .cs-chart-wrap { grid-column: 1 / -1; }
   .cs-details--even .cs-detail:nth-child(1), .cs-details--even .cs-detail:nth-child(2) { grid-column: 1 / -1; }
   .cs-takeaways { grid-template-columns: 1fr; }
+  .cs-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-ladder-src { grid-row: auto; grid-column: 1 / -1; max-width: 11rem; }
+  .cs-rz-source { grid-column: 1 / -1; max-width: 16rem; }
   .cs-bar { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: 0.5rem; }
   .cs-bar-l { grid-column: 1 / -1; }
   .cs-ab-axis { display: none; }

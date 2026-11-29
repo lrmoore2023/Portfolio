@@ -101,17 +101,17 @@
         </li>
 
         <li class="project" data-cursor-label="OPEN"
-            data-title="One Ad, Every Size"
-            data-category="Layout Research — Generative Design"
+            data-title="Media Resizing"
+            data-category="Ad Layouts — Research"
             data-year="2026"
             data-role="Research, Evaluation Design, Model Training, Demo"
             data-stack="Qwen VLM — LoRA — vLLM — Reward Model — Python"
             data-case="case-resize"
-            data-description="A research programme on re-laying-out layered ads for new aspect ratios. A vision-language model proposes where each layer goes, a deterministic harness guarantees the result is legal, and a learned reward model shortlists the best of a pool.">
+            data-description="Re-laying-out layered ads for new aspect ratios. A VLM proposes where each layer goes, a deterministic harness ensures the result is viable, and a reward model picks the best of the proposed layout options.">
           <div class="cover c-resize"><div class="cover-media"><div class="cover-art"><video class="cover-video" width="1600" height="900" muted loop playsinline preload="none" poster="/projects/resize/cover-poster.webp" data-src="/projects/resize/cover.mp4" aria-hidden="true"></video></div></div><span class="cover-num" aria-hidden="true">02</span></div>
           <div class="project-meta">
-            <h3 class="project-title">One Ad, Every Size</h3>
-            <span class="project-cat">Layout Research — Generative Design</span>
+            <h3 class="project-title">Media Resizing</h3>
+            <span class="project-cat">Ad Layouts — Research</span>
             <span class="project-year">2026</span>
           </div>
         </li>
@@ -745,43 +745,43 @@
 
   </template>
 
-  <!-- ============ CASE STUDY — ONE AD, EVERY SIZE ============
+  <!-- ============ CASE STUDY — MEDIA RESIZING ============
        The demo band, bar charts and filmstrip are initialized by
        case-resize.js; everything else is shared case-study markup. -->
   <template id="case-resize">
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">01 — The Brief</span>
+        <span class="cs-kicker">01 — The Problem</span>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-lede">A paid-media campaign ships one design in a dozen shapes. Somebody has to rebuild the layout for every one of them.</p>
-          <p class="cs-body">Scaling an ad to a new aspect ratio is easy and always wrong: the headline shrinks, the product drifts, the logo lands on a face. This programme asked whether a vision-language model could do what a designer does instead, and move each layer to where it belongs in the new frame.</p>
+          <p class="cs-lede">Media campaigns ship one design in multiple aspect ratios. Somebody has to rebuild the layout for every one of them.</p>
+          <p class="cs-body">Scaling an ad to a new aspect ratio poses new challenges: keeping it visually appealing and stylistically coherent across layouts usually means a designer manually producing each one. This research asked whether a VLM could do what a designer does instead, moving each layer to where it belongs in the new aspect ratio to produce usable designs.</p>
         </div>
         <figure class="cs-col-side cs-reveal cs-rz-source">
           <img src="/projects/resize/source.webp" width="820" height="1024" alt="Portrait nutrition advert: the headline Good Nutrition on a red ground with two cut-out food photographs" loading="lazy" decoding="async" />
-          <figcaption>THE SOURCE — 4:5, EIGHT LAYERS</figcaption>
+          <figcaption>SOURCE AD — 4:5, EIGHT LAYERS</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="cs-section">
       <div class="cs-stats">
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>12</span><span class="cs-stat-l">Planner architectures</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>60</span><span class="cs-stat-l">Ads scored against designers</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n">2<sup>&times;</sup></span><span class="cs-stat-l">Valid layouts with the harness</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>12</span><span class="cs-stat-l">Layout methods tested</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>60</span><span class="cs-stat-l">Ads compared with designers&rsquo; layouts</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n">2<sup>&times;</sup></span><span class="cs-stat-l">As many valid layouts with rule checks</span></div>
       </div>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
         <span class="cs-kicker">02 — The Demo</span>
-        <h4 class="cs-h">Generate many, shortlist a few</h4>
+        <h4 class="cs-h">Generate many options, pick a few</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Where the research landed. The model drafts a pool of layouts, a rule-based harness throws out anything illegal, and a reward model trained on designer preferences shortlists the best. A person makes the last call and can nudge any layer.</p>
+          <p class="cs-body">The model drafts a pool of layouts, a rule-based harness throws out anything illegal, and a reward model trained on designer preferences shortlists the best. A person makes the last call and can nudge any layer.</p>
         </div>
       </div>
       <figure class="cs-rz cs-reveal" data-rz>
@@ -814,56 +814,64 @@
             </div>
           </div>
         </div>
-        <figcaption>REAL RENDERS FROM ONE RUN — 20 LEGAL CANDIDATES IN 376&nbsp;S ON ONE GPU, SHORTLIST IN 1.5&nbsp;S. THE PLAYBACK HERE IS SPED UP.</figcaption>
+        <figcaption>REAL RENDERS FROM ONE RUN OF 20 PROPOSED CANDIDATES — 15 SHOWN</figcaption>
       </figure>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">03 — The Ladder</span>
-        <h4 class="cs-h">Good at what, bad at where</h4>
+        <span class="cs-kicker">03 — Methods Compared</span>
+        <h4 class="cs-h">Twelve ways to decide a layout</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">The same ad, the same renderer, twelve different ways of deciding the layout. The model was reliably right about what each layer was and how it should behave. It was unreliable about coordinates: roughly 60% of its raw plans were structurally invalid.</p>
+          <p class="cs-body">Initial research compared twelve different ways of deciding the layout. The model was reliably right about what each layer was and how it should behave. It was unreliable about coordinates: roughly 60% of its raw plans were structurally invalid.</p>
         </div>
         <div class="cs-col-side cs-reveal">
+          <p class="cs-chart-title">The pipeline. Only step 02 changed between methods</p>
           <ol class="cs-pipeline cs-pipeline--flush">
-            <li><span>01</span>Decompose the ad into typed layers</li>
-            <li><span>02</span>Plan a box and z-order for each</li>
-            <li><span>03</span>Guarantee geometry and brand rules</li>
-            <li><span>04</span>Render every layer in one pass</li>
-            <li><span>05</span>Select the best of the pool</li>
+            <li><span>01</span>Split the ad into separate layers</li>
+            <li><span>02</span>Decide each layer&rsquo;s position, size and stacking order</li>
+            <li><span>03</span>Check the layout against geometry and brand rules</li>
+            <li><span>04</span>Render the layers at the new size</li>
+            <li><span>05</span>Score the results and keep the best</li>
           </ol>
         </div>
       </div>
-      <figure class="cs-strip cs-reveal" data-lenis-prevent>
-        <div class="cs-strip-scroll" tabindex="0">
-          <img src="/projects/resize/sheets/ladder.webp" width="3320" height="786" alt="One origami-class advert resized from portrait to 16:9 by ten planner architectures, from naive scaling to visual references" loading="lazy" decoding="async" />
-        </div>
-        <figcaption>ONE AD, TEN PLANNERS — SCROLL SIDEWAYS &rarr;</figcaption>
-      </figure>
+      <div class="cs-ladder">
+        <figure class="cs-ladder-src cs-reveal">
+          <img src="/projects/resize/ladder/source.webp" width="427" height="642" alt="Portrait advert for an origami class" loading="lazy" decoding="async" />
+          <figcaption>Source ad</figcaption>
+        </figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/baseline.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>1</b>Everything scaled proportionally, with no model</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/vlm.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>2</b>The VLM chooses every position itself</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/critic.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>3</b>The VLM drafts several layouts and a second model picks one</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/solver.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>4</b>The VLM labels each layer and a constraint solver sets the positions</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/rules.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>5</b>The VLM plus rule checks that can also resize layers</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/visref.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>6</b>The VLM is shown finished ads in the target shape as references</figcaption></figure>
+      </div>
+      <p class="cs-ladder-note cs-reveal">THE SAME AD RESIZED TO 16:9 BY SIX OF THE TWELVE METHODS</p>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">04 — The Bake-off</span>
+        <span class="cs-kicker">04 — Compared With Designers</span>
       </div>
-      <p class="cs-statement cs-reveal">The planner that won the ladder <em>placed fifth.</em></p>
+      <p class="cs-statement cs-statement--wide cs-reveal">The method with the best automatic scores ranked <em>fifth of seven</em> against designers.</p>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
-          <p class="cs-body">Internal metrics kept improving, so I built a harder test: 60 ads that human designers had already re-laid-out, scored by how close each method landed to the designer&rsquo;s version. Simple learned transforms beat every model that planned from scratch, and the ladder winner lost to plain proportional scaling.</p>
+          <p class="cs-body">Until this point every method was scored by automatic layout metrics. To check those scores, I took 60 ads that human designers had already re-laid-out for a new aspect ratio, ran seven methods on the same ads, and measured how close each result was to the designer&rsquo;s layout.</p><p class="cs-body">The solver method, which had the best automatic scores, came fifth, below plain proportional scaling. The top two methods use no VLM: they try 36 preset ways of rearranging the source layout and pick one based on what designers did with similar ads.</p>
         </div>
         <div class="cs-chart-wrap">
-          <p class="cs-chart-title cs-reveal">Closeness to the designer&rsquo;s layout, 0&ndash;1, mean of 60 ads</p>
-        <div class="cs-bars  cs-reveal" role="img" aria-label="Human-proximity score by method">
-          <div class="cs-bar is-top" title="Transform + memory: 0.58"><span class="cs-bar-l">Transform + memory</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.8343"></span></span><span class="cs-bar-v">0.58</span></div>
-          <div class="cs-bar " title="Transform + ranker: 0.56"><span class="cs-bar-l">Transform + ranker</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.8029"></span></span><span class="cs-bar-v">0.56</span></div>
-          <div class="cs-bar " title="Fine-tuned on 1,960 pairs: 0.55"><span class="cs-bar-l">Fine-tuned on 1,960 pairs</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.7843"></span></span><span class="cs-bar-v">0.55</span></div>
-          <div class="cs-bar is-base" title="Proportional scaling: 0.46"><span class="cs-bar-l">Proportional scaling</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.6586"></span></span><span class="cs-bar-v">0.46</span></div>
-          <div class="cs-bar " title="VLM semantics + solver: 0.33"><span class="cs-bar-l">VLM semantics + solver</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.4643"></span></span><span class="cs-bar-v">0.33</span></div>
-          <div class="cs-bar " title="Visual references: 0.24"><span class="cs-bar-l">Visual references</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.3443"></span></span><span class="cs-bar-v">0.24</span></div>
-          <div class="cs-bar " title="Visual references + rectifier: 0.24"><span class="cs-bar-l">Visual references + rectifier</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.3414"></span></span><span class="cs-bar-v">0.24</span></div>
+          <p class="cs-chart-title cs-reveal">Closeness to the designer&rsquo;s layout (0&ndash;1, higher is closer), mean of 60 ads</p>
+        <div class="cs-bars  cs-reveal" role="img" aria-label="Closeness to the designer layout, by method">
+          <div class="cs-bar is-top" title="Preset layouts + example lookup: 0.58"><span class="cs-bar-l">Preset layouts + example lookup</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.8343"></span></span><span class="cs-bar-v">0.58</span></div>
+          <div class="cs-bar " title="Preset layouts + trained ranker: 0.56"><span class="cs-bar-l">Preset layouts + trained ranker</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.8029"></span></span><span class="cs-bar-v">0.56</span></div>
+          <div class="cs-bar " title="VLM fine-tuned on designer pairs: 0.55"><span class="cs-bar-l">VLM fine-tuned on designer pairs</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.7843"></span></span><span class="cs-bar-v">0.55</span></div>
+          <div class="cs-bar is-base" title="Proportional scaling (no model): 0.46"><span class="cs-bar-l">Proportional scaling (no model)</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.6586"></span></span><span class="cs-bar-v">0.46</span></div>
+          <div class="cs-bar " title="VLM labels + constraint solver: 0.33"><span class="cs-bar-l">VLM labels + constraint solver</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.4643"></span></span><span class="cs-bar-v">0.33</span></div>
+          <div class="cs-bar " title="VLM + visual references: 0.24"><span class="cs-bar-l">VLM + visual references</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.3443"></span></span><span class="cs-bar-v">0.24</span></div>
+          <div class="cs-bar " title="VLM + visual references + rule fixes: 0.24"><span class="cs-bar-l">VLM + visual references + rule fixes</span><span class="cs-bar-track"><span class="cs-bar-fill" style="--v:0.3414"></span></span><span class="cs-bar-v">0.24</span></div>
         </div>
         </div>
       </div>
@@ -871,24 +879,24 @@
 
     <section class="cs-section cs-section--light">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">05 — What Worked</span>
-        <h4 class="cs-h">Show it, don&rsquo;t tell it</h4>
+        <span class="cs-kicker">05 — What Improved The Layouts</span>
+        <h4 class="cs-h">Designer corrections and visual references</h4>
       </div>
       <ul class="cs-details cs-details--even">
         <li class="cs-detail cs-reveal">
-          <div class="cs-detail-head"><span class="cs-detail-i">A</span><h5>Designers&rsquo; corrections</h5></div>
-          <p class="cs-detail-body">A correction tool let designers drag the model&rsquo;s layouts into shape. A LoRA trained on those edits learned to make the same fixes itself, and was the only variant that moved toward the human answer.</p>
+          <div class="cs-detail-head"><span class="cs-detail-i">A</span><h5>Training on designers&rsquo; corrections</h5></div>
+          <p class="cs-detail-body">A correction tool let designers drag the model&rsquo;s layouts into shape. A LoRA trained on those edits learned to make the same fixes itself, and was paired with the VLM to nudge layouts in a preferable direction.</p>
           <figure class="cs-detail-media">
             <div class="cs-frame is-plate cs-wipe"><img src="/projects/resize/sheets/correction.webp" width="1279" height="730" alt="Three versions of a Fight Cancer poster: the model's first layout, the self-corrected layout and the designer's layout" loading="lazy" decoding="async" /></div>
-            <figcaption>FIRST DRAFT — SELF-CORRECTED — DESIGNER</figcaption>
+            <figcaption>VLM FIRST DRAFT — AFTER THE CORRECTION LORA — DESIGNER&rsquo;S VERSION</figcaption>
           </figure>
         </li>
         <li class="cs-detail cs-reveal">
-          <div class="cs-detail-head"><span class="cs-detail-i">B</span><h5>Visual references</h5></div>
-          <p class="cs-detail-body">Showing the model finished ads in the target shape, instead of describing rules, produced the best-looking layouts of the programme. They scored poorly against designers, yet in a blind taste test people chose them six times as often as the transforms that won on paper.</p>
+          <div class="cs-detail-head"><span class="cs-detail-i">B</span><h5>Showing the model example ads</h5></div>
+          <p class="cs-detail-body">Showing the model finished ads in the target shape, instead of describing rules, produced the best-looking layouts. They scored poorly against designers, yet when I reviewed results blind I picked them six times as often as the preset layouts that scored highest (24% of picks against 4%).</p>
           <figure class="cs-detail-media">
             <div class="cs-frame is-plate cs-wipe"><img src="/projects/resize/sheets/visref-a.webp" width="1885" height="730" alt="A bake sale poster in portrait and its generated landscape version" loading="lazy" decoding="async" /></div>
-            <figcaption>SOURCE — RESULT</figcaption>
+            <figcaption>SOURCE AD — RESIZED WITH VISUAL REFERENCES</figcaption>
           </figure>
         </li>
       </ul>
@@ -896,19 +904,24 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">06 — The Verdict</span>
+        <span class="cs-kicker">06 — Conclusions</span>
+        <h4 class="cs-h">What the final system does, and why</h4>
       </div>
-      <p class="cs-statement cs-statement--wide cs-reveal">The model proposes. The harness guarantees. <em>The selector picks.</em></p>
+      <div class="cs-grid">
+        <div class="cs-col-main cs-reveal">
+          <p class="cs-body">The final system is the one in the demo above. A VLM proposes many layouts, fixed rules remove or repair the invalid ones, and a reward model shortlists the best for a person to choose from. Each part is there because of a result in this research.</p>
+        </div>
+      </div>
       <ol class="cs-takeaways">
-        <li class="cs-reveal"><span>01</span><h5>Separate legality from taste</h5><p>Validity can be guaranteed cheaply and deterministically. Taste can&rsquo;t be enforced, only proposed and selected.</p></li>
-        <li class="cs-reveal"><span>02</span><h5>Measure against people</h5><p>The most valuable thing built here was the designer-pair benchmark that proved the leading approach wrong.</p></li>
-        <li class="cs-reveal"><span>03</span><h5>The next lever is a judge</h5><p>The selector agreed with a designer&rsquo;s first choice 10 times in 22. Better scoring comes before more training.</p></li>
+        <li class="cs-reveal"><span>01</span><h5>Rules handle validity</h5><p>About 60% of the VLM&rsquo;s raw layouts were invalid. Checking them against fixed geometry and brand rules doubled the number that were usable.</p></li>
+        <li class="cs-reveal"><span>02</span><h5>Automatic scores were misleading</h5><p>The method with the best automatic scores ranked fifth of seven against designers&rsquo; layouts. That only showed up once the 60-ad comparison existed.</p></li>
+        <li class="cs-reveal"><span>03</span><h5>Scoring is the weakest part</h5><p>The reward model&rsquo;s top pick matched a designer&rsquo;s first choice in 10 of 22 cases. Improving it would help more than further training of the layout model.</p></li>
       </ol>
     </section>
 
     <footer class="cs-end">
       <span>MADE AT STABILITY AI</span>
-      <span>ONE AD, EVERY SIZE</span>
+      <span>MEDIA RESIZING</span>
       <button class="cs-close-end" type="button" data-cursor>CLOSE PROJECT&nbsp;↑</button>
     </footer>
 
@@ -961,7 +974,7 @@
     <section class="cs-section">
       <div class="cs-head cs-reveal">
         <span class="cs-kicker">03 — The Ablations</span>
-        <h4 class="cs-h">Change one thing, keep the seed</h4>
+        <h4 class="cs-h">One setting changed at a time</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
@@ -980,9 +993,9 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">04 — The Capacity Law</span>
+        <span class="cs-kicker">04 — Rank And Catalogue Variety</span>
       </div>
-      <p class="cs-statement cs-statement--wide cs-reveal">How varied the catalogue is decides everything. <em>How big it is decides nothing.</em></p>
+      <p class="cs-statement cs-statement--wide cs-reveal">The rank an adapter needs depends on how varied the catalogue is, <em>not on how many tracks it has.</em></p>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
           <p class="cs-body">Across eighteen artists, the diversity of an artist&rsquo;s own recordings predicted how well a LoRA would capture them before any training ran (&beta;&nbsp;=&nbsp;&minus;0.131, p&nbsp;&lt;&nbsp;0.0001). Track count had no effect at all (p&nbsp;=&nbsp;0.86): ten tracks did as well as a hundred.</p>
@@ -1039,8 +1052,8 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">05 — Where Style Lives</span>
-        <h4 class="cs-h">In the words, not the depth</h4>
+        <span class="cs-kicker">05 — Which Layers Learn Style</span>
+        <h4 class="cs-h">Style is learned in the cross-attention layers</h4>
       </div>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
@@ -1060,8 +1073,8 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">06 — Blind Ears</span>
-        <h4 class="cs-h">Every claim that mattered went past a listener</h4>
+        <span class="cs-kicker">06 — Blind Listening Tests</span>
+        <h4 class="cs-h">The main results were checked by ear</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
@@ -1084,9 +1097,9 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">07 — The Cost</span>
+        <span class="cs-kicker">07 — Memorization</span>
       </div>
-      <p class="cs-statement cs-reveal">More capture is <em>more copying.</em></p>
+      <p class="cs-statement cs-reveal">Adapters that capture more of an artist <em>also copy more of the training audio.</em></p>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
           <p class="cs-body">As an adapter gets better at an artist, its outputs drift toward specific training tracks. Five different regularisers failed to separate the two. A sixth looked like a fix until a four-seed re-run, and I retracted it.</p>
@@ -1224,9 +1237,9 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">04 — The Proof</span>
+        <span class="cs-kicker">04 — Correctness</span>
       </div>
-      <p class="cs-statement cs-reveal">A speedup without a bit-exact check <em>isn&rsquo;t a result.</em></p>
+      <p class="cs-statement cs-reveal">The parallel version was checked <em>bit-for-bit</em> against a single GPU.</p>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
           <table class="cs-gates">

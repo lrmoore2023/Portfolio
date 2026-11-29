@@ -1,4 +1,4 @@
-// "One Ad, Every Size" demo band. A canned walkthrough of one real run:
+// Media Resizing demo band. A canned walkthrough of one real run:
 // the renders, the candidate pool and the layer plan are real outputs; the
 // pacing is compressed (the real run took ~6 minutes). No scores are shown —
 // the selector's contribution is the shortlist, the person makes the call.

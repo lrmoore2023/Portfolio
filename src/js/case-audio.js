@@ -1,6 +1,6 @@
 // Comparison player for the artist-LoRA case. Players are built from
 // /projects/artist-lora/manifest.json (written by scripts/build-case-assets.mjs):
-//   gallery    → one clip per adapter, mounted into [data-au="gallery"]
+//   gallery    → one clip per LoRA, mounted into [data-au="gallery"]
 //   ablations  → one prompt, several variants; mounted into the matching
 //                [data-au-set="<id>"] article
 // Switching variant keeps the playhead where it is, so the only thing that

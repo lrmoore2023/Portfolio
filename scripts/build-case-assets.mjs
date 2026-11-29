@@ -65,6 +65,8 @@ async function images() {
 // ------------------------------------------------------------------ audio
 const X = join(RAW, 'Liam_Recent_LoRA_Experiments')
 const E1 = 'Experiment_1_-_Rank'
+const E5 = 'Experiment_5_-_Stable_Audio_3_Medium_Vs._Large'
+const E6 = 'Experiment_6_-_Additional_Stable_Audio_3_Medium_Vs._Large_Comparisons_(10_Artist'
 const E7 = 'Experiment_7_-_Sequence_Length_(Stable_Audio_Large)_12s_Vs._47s'
 const E8 = 'Experiment_8_-_Alpha_(Stable_Audio_Large)_4-128'
 const E9 = 'Experiment_9_-_LR_(Stable_Audio_Medium)_1e-4_1e-5_3e-4_3e-5'
@@ -85,25 +87,26 @@ const P = {
 // Each set shares one excerpt window so switching variants compares like with like.
 const SETS = [
   // ---- gallery: one LoRA per corpus
-  { id: 'g-fp', group: 'gallery', title: 'Floating Points', tag: 'Electronic — 51 tracks', prompt: P.fp,
-    variants: [['LoRA', join(X, E9, 'Experiment_9a_-_Floating_Points/Floating_Points_1e-4_15k.wav')]] },
-  { id: 'g-carti', group: 'gallery', title: 'Playboi Carti', tag: 'Rage rap — production only', prompt: P.carti,
-    variants: [['LoRA', join(X, E10, 'Experiment_9d_-_Playboi_Carti/Playboi_Carti_-_no_EMA_-_15k.wav')]] },
-  { id: 'g-joyryde', group: 'gallery', title: 'Joyryde', tag: 'Bass house', prompt: P.joyryde,
+  // `start` pins the excerpt (seconds into the file) instead of the loudest window
+  { id: 'g-fp', group: 'gallery', title: 'Floating Points', tag: 'Electronic', prompt: P.fp, start: 50,
+    variants: [['LoRA', join(X, E5, 'Experiment_5_-_Medium_-_Rank_32_-_Batch_Size_1_-_Step_14000_-_Seed_6387901_-_Floating_Points_51_Tracks.wav')]] },
+  { id: 'g-carti', group: 'gallery', title: 'Playboi Carti', tag: 'Rap', prompt: P.carti, start: 0,
+    variants: [['LoRA', join(X, E6, 'Experiment_6a_-_Playboi_Carti_Medium_Vs._Large/Playboi_Carti_Large_20k.wav')]] },
+  { id: 'g-joyryde', group: 'gallery', title: 'Joyryde', tag: 'Bass House', prompt: P.joyryde,
     variants: [['LoRA', join(X, E9, 'Experiment_9b_-_Joyryde/Joyryde_1e-4_15k.wav')]] },
-  { id: 'g-biwa', group: 'gallery', title: 'Biwa', tag: 'Japanese lute', prompt: P.biwa,
+  { id: 'g-biwa', group: 'gallery', title: 'Biwa', tag: 'Instrumental', prompt: P.biwa,
     variants: [['LoRA', join(X, E9, 'Experiment_9e_-_Biwa/Biwa_1e-4_15k.wav')]] },
-  { id: 'g-odyssey', group: 'gallery', title: 'The Odyssey', tag: 'Film score', prompt: P.odyssey,
-    variants: [['LoRA', join(X, E9, 'Experiment_9c_-_The_Odyssey/The_Odyssey_1e-4_15k.wav')]] },
-  { id: 'g-aot', group: 'gallery', title: 'Attack on Titan', tag: 'Anime score', prompt: P.aot,
-    variants: [['LoRA', join(X, E9, 'Experiment_9d_-_Attack_on_Titan/Attack_on_Titan_1e-4_15k.wav')]] },
-  { id: 'g-minecraft', group: 'gallery', title: 'Minecraft', tag: 'Game score', prompt: P.minecraft,
-    variants: [['LoRA', join(X, E8, 'Experiment_8d_-_Minecraft/Minecraft_Alpha_32_10k.wav')]] },
-  { id: 'g-dune', group: 'gallery', title: 'Dune', tag: 'Film score', prompt: P.dune,
-    variants: [['LoRA', join(X, E8, 'Experiment_8c_-_Dune/Dune_Alpha_32_15k.wav')]] },
+  { id: 'g-odyssey', group: 'gallery', title: 'The Odyssey', tag: 'Score', prompt: P.odyssey, start: 0,
+    variants: [['LoRA', join(X, E6, 'Experiment_6f_-_The_Odyssey_Medium_Vs._Large/The_Odyssey_Large_20k.wav')]] },
+  { id: 'g-aot', group: 'gallery', title: 'Attack on Titan', tag: 'Score', prompt: P.aot, start: 55,
+    variants: [['LoRA', join(X, E6, 'Experiment_6j_-_Attack_on_Titan_Medium_Vs._Large/Attack_on_Titan_Large_15k.wav')]] },
+  { id: 'g-minecraft', group: 'gallery', title: 'Minecraft', tag: 'Score', prompt: P.minecraft, start: 0,
+    variants: [['LoRA', join(X, E6, 'Experiment_6i_-_Minecraft_Medium_Vs._Large/Minecraft_Large_15k.wav')]] },
+  { id: 'g-dune', group: 'gallery', title: 'Dune', tag: 'Score', prompt: P.dune, start: 45,
+    variants: [['LoRA', join(X, E6, 'Experiment_6h_-_Dune_Medium_Vs._Large/Dune_Large_15k.wav')]] },
 
   // ---- ablations: one variable moves, prompt and seed held
-  { id: 'a-onoff', group: 'ablation', title: 'Adapter off / on', prompt: 'floating points style, acid squelch bass — same seed', seconds: 10,
+  { id: 'a-onoff', group: 'ablation', title: 'LoRA off / on', prompt: 'floating points style, acid squelch bass — same seed', seconds: 10,
     variants: [
       ['Base model', join(LADDER, 'R1_pair08_acid_squelch_bass__lo_base-adapter-off.wav')],
       ['LoRA', join(LADDER, 'R1_pair08_acid_squelch_bass__hi_LoRA-at-plateau.wav')],
@@ -113,10 +116,11 @@ const SETS = [
       join(X, E1, `Experiment_1_-_Rank_${r}_-_Batch_Size_1_-_Step_${[11000, 14000, 13000, 7000][i]}_-_Seed_6387901_-_Floating_Points_51_Tracks.wav`)]) },
   { id: 'a-alpha', group: 'ablation', title: 'Alpha', prompt: P.fp,
     variants: [4, 8, 16, 32, 64, 128].map((a) => [`α ${a}`,
-      join(X, E8, `Experiment_8a_-_Floating_Points/floating_points_alpha_${a}_10k.wav`)]) },
-  { id: 'a-lr', group: 'ablation', title: 'Learning rate', prompt: P.joyryde,
+      join(X, E8, `Experiment_8a_-_Floating_Points/floating_points_alpha_${a}_10k.wav`),
+      a === 32 || a === 64 ? 7 : 0]) }, // these two takes open with ~7 s of silence
+  { id: 'a-lr', group: 'ablation', title: 'Learning rate', prompt: P.fp,
     variants: ['1e-5', '3e-5', '1e-4', '3e-4'].map((lr) => [lr,
-      join(X, E9, `Experiment_9b_-_Joyryde/Joyryde_${lr}_15k.wav`)]) },
+      join(X, E9, `Experiment_9a_-_Floating_Points/Floating_Points_${lr}_15k.wav`)]) },
   { id: 'a-steps', group: 'ablation', title: 'Training steps', prompt: P.carti,
     variants: ['5k', '10k', '15k', '20k'].map((s) => [s,
       join(X, E10, `Experiment_9d_-_Playboi_Carti/Playboi_Carti_-_no_EMA_-_${s}.wav`)]) },
@@ -177,19 +181,29 @@ function audio() {
   let total = 0
   for (const set of SETS) {
     const pcms = set.variants.map(([, f]) => decodeMono(f))
+    const offs = set.variants.map(([, , o]) => o || 0)
     const want = set.seconds || 30
-    const seconds = Math.min(want, Math.floor(Math.min(...pcms.map((p) => p.length)) / RATE))
-    const start = pickWindow(pcms, seconds)
+    const fixed = set.start ?? null
+    const maxOff = Math.max(...offs)
+    const room = Math.floor(Math.min(...pcms.map((p) => p.length)) / RATE) - (fixed ?? 0) - maxOff
+    const seconds = Math.min(want, room)
+    let start = fixed ?? pickWindow(pcms, seconds)
+    // keep every offset variant inside its file
+    start = Math.min(start, Math.floor(Math.min(...pcms.map((p) => p.length)) / RATE) - seconds - maxOff)
     const entry = { id: set.id, title: set.title, tag: set.tag, prompt: set.prompt, seconds, variants: [] }
     set.variants.forEach(([label, file], i) => {
       const name = `${set.id}${set.variants.length > 1 ? `-${i + 1}` : ''}.m4a`
       const dest = join(out, 'audio', name)
-      const r = spawnSync(ffmpegPath, ['-v', 'error', '-y', '-ss', String(start), '-t', String(seconds), '-i', file,
+      const from = start + offs[i]
+      const r = spawnSync(ffmpegPath, ['-v', 'error', '-y', '-ss', String(from), '-t', String(seconds), '-i', file,
         '-af', `afade=t=in:d=0.04,afade=t=out:st=${seconds - 0.6}:d=0.6`,
         '-map_metadata', '-1', '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-movflags', '+faststart', dest])
-      if (r.status !== 0) throw new Error(`encode failed: ${file}\n${r.stderr}`)
+      if (r.status !== 0) throw new Error(`encode failed: ${file}
+${r.stderr}`)
       total += statSync(dest).size
-      entry.variants.push({ label, src: `/projects/artist-lora/audio/${name}`, peaks: peaks(pcms[i], start, seconds) })
+      const rms = Math.round(Math.sqrt(pcms[i].slice(from * RATE, (from + seconds) * RATE).reduce((e, v) => e + v * v, 0) / (seconds * RATE)))
+      console.log(`  ${name}: from ${from}s, rms ${rms}`)
+      entry.variants.push({ label, src: `/projects/artist-lora/audio/${name}`, peaks: peaks(pcms[i], from, seconds) })
     })
     manifest[set.group === 'gallery' ? 'gallery' : 'ablations'].push(entry)
     console.log(`${set.id}: ${set.variants.length} clip(s), ${seconds}s from ${start}s`)

@@ -9,7 +9,7 @@ const SRC = 'scripts/shots/ladder-sheet.webp'
 const OUT = 'public/projects/resize/ladder'
 const COLS = [516, 1076, 1637, 2199, 2760]
 const ROWS = [40, 414]
-const TILES = { baseline: [0, 0], vlm: [0, 1], critic: [0, 3], solver: [1, 0], rules: [1, 3], visref: [1, 4] }
+const TILES = { baseline: [0, 0], vlm: [0, 1], typed: [0, 2], critic: [0, 3], retrieval: [0, 4], solver: [1, 0], checks: [1, 1], nochecks: [1, 2], rules: [1, 3], visref: [1, 4] }
 const IN = 5 // trim the sheet's highlight borders
 
 mkdirSync(OUT, { recursive: true })

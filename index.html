@@ -768,7 +768,7 @@
 
     <section class="cs-section">
       <div class="cs-stats">
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>12</span><span class="cs-stat-l">Layout methods tested</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>10</span><span class="cs-stat-l">Layout methods compared</span></div>
         <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>60</span><span class="cs-stat-l">Ads compared with designers&rsquo; layouts</span></div>
         <div class="cs-stat cs-reveal"><span class="cs-stat-n">2<sup>&times;</sup></span><span class="cs-stat-l">As many valid layouts with rule checks</span></div>
       </div>
@@ -776,7 +776,38 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">02 — The Demo</span>
+        <span class="cs-kicker">02 — How It Works</span>
+        <h4 class="cs-h">From one ad to a shortlist of layouts</h4>
+      </div>
+      <div class="cs-grid">
+        <div class="cs-col-main cs-reveal">
+          <p class="cs-body">The system never edits pixels directly. It writes a plan that says where each layer of the ad should sit at the new size, then renders that plan. Five stages turn one source ad into a few layouts worth showing a designer.</p>
+        </div>
+        <figure class="cs-col-side cs-plan cs-reveal">
+          <table>
+            <thead><tr><th>Layer</th><th>Target box (px)</th><th>Order</th></tr></thead>
+            <tbody>
+              <tr><td>headline</td><td>69, 306 &rarr; 871, 714</td><td>6</td></tr>
+              <tr><td>subject 1</td><td>1272, 78 &rarr; 1768, 482</td><td>7</td></tr>
+              <tr><td>text 1</td><td>115, 60 &rarr; 415, 270</td><td>5</td></tr>
+              <tr><td>background</td><td>0, 0 &rarr; 1820, 1024</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <figcaption>FOUR ROWS OF A REAL PLAN — THE LAYOUT IN THE DEMO BELOW</figcaption>
+        </figure>
+      </div>
+      <ol class="cs-steps">
+        <li class="cs-reveal"><span>01</span><h5>Split into layers</h5><p>The ad arrives as separate transparent layers: background, photos, headline, body text, logo. Each one can be moved and resized on its own.</p></li>
+        <li class="cs-reveal"><span>02</span><h5>The VLM drafts a plan</h5><p>A vision-language model looks at the source ad and the list of layers, and writes one row per layer: its box on the new canvas, its stacking order, and how to treat it (resize it, re-set the text, extend the background). It is asked for many different drafts of the same ad.</p></li>
+        <li class="cs-reveal"><span>03</span><h5>A LoRA corrects each draft</h5><p>Each draft is rendered and passed to a LoRA trained on corrections designers made to earlier drafts. It rewrites the plan, moving layers the way a designer would have.</p></li>
+        <li class="cs-reveal"><span>04</span><h5>Rules check the result</h5><p>Fixed code repairs mechanical mistakes, such as two layers given the same stacking position or an image stretched out of proportion. It rejects drafts that break geometry or brand rules, for example a product shrunk too far, and removes near-duplicates.</p></li>
+        <li class="cs-reveal"><span>05</span><h5>A reward model shortlists</h5><p>Every surviving layout is scored by a small model trained on which layouts people picked from earlier pools. The top few go to a person, who chooses one and can adjust any layer by hand.</p></li>
+      </ol>
+    </section>
+
+    <section class="cs-section">
+      <div class="cs-head cs-reveal">
+        <span class="cs-kicker">03 — The Demo</span>
         <h4 class="cs-h">Generate many options, pick a few</h4>
       </div>
       <div class="cs-grid">
@@ -820,23 +851,15 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">03 — Methods Compared</span>
-        <h4 class="cs-h">Twelve ways to decide a layout</h4>
+        <span class="cs-kicker">04 — Methods Compared</span>
+        <h4 class="cs-h">Ten ways to decide a layout</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Initial research compared twelve different ways of deciding the layout. The model was reliably right about what each layer was and how it should behave. It was unreliable about coordinates: roughly 60% of its raw plans were structurally invalid.</p>
+          <p class="cs-body">Initial research compared ten different ways of deciding the layout, all run on the same ads. Each one changed how the plan in stage 02 gets written: the model alone, the model with more information, the model with rule checks, or the model handing coordinates to a solver.</p>
+          <p class="cs-body">The model was reliably right about what each layer was and how it should behave. It was unreliable about coordinates: roughly 60% of its raw plans were structurally invalid.</p>
         </div>
-        <div class="cs-col-side cs-reveal">
-          <p class="cs-chart-title">The pipeline. Only step 02 changed between methods</p>
-          <ol class="cs-pipeline cs-pipeline--flush">
-            <li><span>01</span>Split the ad into separate layers</li>
-            <li><span>02</span>Decide each layer&rsquo;s position, size and stacking order</li>
-            <li><span>03</span>Check the layout against geometry and brand rules</li>
-            <li><span>04</span>Render the layers at the new size</li>
-            <li><span>05</span>Score the results and keep the best</li>
-          </ol>
-        </div>
+        
       </div>
       <div class="cs-ladder">
         <figure class="cs-ladder-src cs-reveal">
@@ -845,22 +868,26 @@
         </figure>
         <figure class="cs-reveal"><img src="/projects/resize/ladder/baseline.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>1</b>Everything scaled proportionally, with no model</figcaption></figure>
         <figure class="cs-reveal"><img src="/projects/resize/ladder/vlm.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>2</b>The VLM chooses every position itself</figcaption></figure>
-        <figure class="cs-reveal"><img src="/projects/resize/ladder/critic.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>3</b>The VLM drafts several layouts and a second model picks one</figcaption></figure>
-        <figure class="cs-reveal"><img src="/projects/resize/ladder/solver.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>4</b>The VLM labels each layer and a constraint solver sets the positions</figcaption></figure>
-        <figure class="cs-reveal"><img src="/projects/resize/ladder/rules.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>5</b>The VLM plus rule checks that can also resize layers</figcaption></figure>
-        <figure class="cs-reveal"><img src="/projects/resize/ladder/visref.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>6</b>The VLM is shown finished ads in the target shape as references</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/typed.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>3</b>The VLM is also told what type each layer is</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/critic.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>4</b>The VLM drafts several layouts and a second model picks one</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/retrieval.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>5</b>The VLM is given descriptions of similar real layouts</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/solver.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>6</b>The VLM labels each layer and a constraint solver sets the positions</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/checks.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>7</b>A larger VLM, with rule checks that repair its plan</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/nochecks.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>8</b>The same VLM with no rule checks</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/rules.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>9</b>Rule checks that can also resize layers</figcaption></figure>
+        <figure class="cs-reveal"><img src="/projects/resize/ladder/visref.webp" width="522" height="290" alt="" loading="lazy" decoding="async" /><figcaption><b>10</b>The VLM is shown finished ads in the target shape as references</figcaption></figure>
       </div>
-      <p class="cs-ladder-note cs-reveal">THE SAME AD RESIZED TO 16:9 BY SIX OF THE TWELVE METHODS</p>
+      <p class="cs-ladder-note cs-reveal">THE SAME AD RESIZED TO 16:9 BY EACH OF THE TEN METHODS</p>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">04 — Compared With Designers</span>
+        <span class="cs-kicker">05 — Compared With Designers</span>
       </div>
-      <p class="cs-statement cs-statement--wide cs-reveal">The method with the best automatic scores ranked <em>fifth of seven</em> against designers.</p>
+      <p class="cs-statement cs-reveal">Best automatic score, <em>fifth against designers.</em></p>
       <div class="cs-grid cs-grid--chart">
         <div class="cs-chart-copy cs-reveal">
-          <p class="cs-body">Until this point every method was scored by automatic layout metrics. To check those scores, I took 60 ads that human designers had already re-laid-out for a new aspect ratio, ran seven methods on the same ads, and measured how close each result was to the designer&rsquo;s layout.</p><p class="cs-body">The solver method, which had the best automatic scores, came fifth, below plain proportional scaling. The top two methods use no VLM: they try 36 preset ways of rearranging the source layout and pick one based on what designers did with similar ads.</p>
+          <p class="cs-body">Until this point every method was scored automatically: did the layout pass the rule checks, and did the main subject keep its size. A second test checked those scores against people. It used 60 ads that human designers had already re-laid-out for a new aspect ratio. Seven methods ran on the same ads, and each result was measured by how close it landed to the designer&rsquo;s layout.</p><p class="cs-body">The solver method had the best automatic scores and came fifth, below plain proportional scaling. It passed the rule checks by forcing every ad into one of two fixed arrangements, which is not what designers do. The top two methods use no VLM. They try 36 preset ways of rearranging the source layout and pick one based on what designers did with similar ads.</p>
         </div>
         <div class="cs-chart-wrap">
           <p class="cs-chart-title cs-reveal">Closeness to the designer&rsquo;s layout (0&ndash;1, higher is closer), mean of 60 ads</p>
@@ -879,13 +906,13 @@
 
     <section class="cs-section cs-section--light">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">05 — What Improved The Layouts</span>
+        <span class="cs-kicker">06 — What Improved The Layouts</span>
         <h4 class="cs-h">Designer corrections and visual references</h4>
       </div>
       <ul class="cs-details cs-details--even">
         <li class="cs-detail cs-reveal">
           <div class="cs-detail-head"><span class="cs-detail-i">A</span><h5>Training on designers&rsquo; corrections</h5></div>
-          <p class="cs-detail-body">A correction tool let designers drag the model&rsquo;s layouts into shape. A LoRA trained on those edits learned to make the same fixes itself, and was paired with the VLM to nudge layouts in a preferable direction.</p>
+          <p class="cs-detail-body">A correction tool let designers drag the model&rsquo;s layouts into shape. A LoRA trained on those edits learned to make the same fixes itself, and was paired with the VLM to nudge layouts in a preferable direction. It is stage 03 of the final system.</p>
           <figure class="cs-detail-media">
             <div class="cs-frame is-plate cs-wipe"><img src="/projects/resize/sheets/correction.webp" width="1279" height="730" alt="Three versions of a Fight Cancer poster: the model's first layout, the self-corrected layout and the designer's layout" loading="lazy" decoding="async" /></div>
             <figcaption>VLM FIRST DRAFT — AFTER THE CORRECTION LORA — DESIGNER&rsquo;S VERSION</figcaption>
@@ -893,7 +920,7 @@
         </li>
         <li class="cs-detail cs-reveal">
           <div class="cs-detail-head"><span class="cs-detail-i">B</span><h5>Showing the model example ads</h5></div>
-          <p class="cs-detail-body">Showing the model finished ads in the target shape, instead of describing rules, produced the best-looking layouts. They scored poorly against designers, yet when I reviewed results blind I picked them six times as often as the preset layouts that scored highest (24% of picks against 4%).</p>
+          <p class="cs-detail-body">Showing the model finished ads in the target shape, instead of describing rules, produced the best-looking layouts. They scored poorly against designers&rsquo; layouts, yet in a blind side-by-side review they were picked six times as often as the preset layouts that scored highest.</p>
           <figure class="cs-detail-media">
             <div class="cs-frame is-plate cs-wipe"><img src="/projects/resize/sheets/visref-a.webp" width="1885" height="730" alt="A bake sale poster in portrait and its generated landscape version" loading="lazy" decoding="async" /></div>
             <figcaption>SOURCE AD — RESIZED WITH VISUAL REFERENCES</figcaption>
@@ -904,18 +931,13 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">06 — Conclusions</span>
-        <h4 class="cs-h">What the final system does, and why</h4>
-      </div>
-      <div class="cs-grid">
-        <div class="cs-col-main cs-reveal">
-          <p class="cs-body">The final system is the one in the demo above. A VLM proposes many layouts, fixed rules remove or repair the invalid ones, and a reward model shortlists the best for a person to choose from. Each part is there because of a result in this research.</p>
-        </div>
+        <span class="cs-kicker">07 — Conclusions</span>
+        <h4 class="cs-h">Why the system is built this way</h4>
       </div>
       <ol class="cs-takeaways">
-        <li class="cs-reveal"><span>01</span><h5>Rules handle validity</h5><p>About 60% of the VLM&rsquo;s raw layouts were invalid. Checking them against fixed geometry and brand rules doubled the number that were usable.</p></li>
-        <li class="cs-reveal"><span>02</span><h5>Automatic scores were misleading</h5><p>The method with the best automatic scores ranked fifth of seven against designers&rsquo; layouts. That only showed up once the 60-ad comparison existed.</p></li>
-        <li class="cs-reveal"><span>03</span><h5>Scoring is the weakest part</h5><p>The reward model&rsquo;s top pick matched a designer&rsquo;s first choice in 10 of 22 cases. Improving it would help more than further training of the layout model.</p></li>
+        <li class="cs-reveal"><span>01</span><h5>The VLM proposes, rules check</h5><p>The VLM reads an ad well: which layer is the headline, what must stay on top, what can shrink. It is careless with exact coordinates. So it only proposes layouts, and fixed code repairs or rejects what it gets wrong.</p></li>
+        <li class="cs-reveal"><span>02</span><h5>Designers&rsquo; layouts are the reference</h5><p>Rule checks can confirm a layout is valid, not that it looks right. After the designer comparison, every change was judged against layouts designers had made or picked, and their corrections became training data.</p></li>
+        <li class="cs-reveal"><span>03</span><h5>A person makes the final pick</h5><p>The reward model narrows a pool well, but its top pick still differs from a designer&rsquo;s first choice more often than it matches. So the system ends with a shortlist and an editor, not a single answer.</p></li>
       </ol>
     </section>
 

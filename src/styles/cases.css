@@ -356,7 +356,7 @@
 .cs-ladder {
   margin-top: clamp(2.5rem, 6vh, 4rem);
   display: grid;
-  grid-template-columns: minmax(0, 0.66fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: clamp(1rem, 2vw, 2rem);
   row-gap: clamp(1.5rem, 3.5vh, 2.25rem);
   align-items: start;
@@ -378,6 +378,27 @@
 .pv-case .cs-ladder-src figcaption { display: block; font-size: 0.625rem; letter-spacing: var(--track); text-transform: uppercase; }
 .cs-ladder figcaption b { font-family: var(--mono); font-weight: 400; font-size: 0.75rem; line-height: 1.6; color: currentColor; opacity: 0.7; }
 .cs-ladder-note { margin-top: 1.5rem; font-size: 0.625rem; letter-spacing: var(--track); color: var(--soft); }
+
+/* how-it-works — numbered stages, title left, explanation right */
+.cs-steps { list-style: none; margin-top: clamp(2.5rem, 6vh, 4rem); }
+.cs-steps li {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(1.1rem, 2.6vh, 1.6rem);
+}
+.cs-steps li:last-child { border-bottom: 1px solid var(--rule); }
+.cs-steps span { grid-column: 1; font-size: var(--fs-label); letter-spacing: var(--track); color: var(--soft); }
+.cs-steps h5 { grid-column: 2 / span 4; font-size: clamp(1.125rem, 1.7vw, 1.5rem); font-weight: 500; letter-spacing: -0.015em; text-transform: uppercase; line-height: 1.08; }
+.cs-steps p { grid-column: 7 / span 6; font-size: clamp(0.9375rem, 1.15vw, 1.0625rem); line-height: 1.55; color: var(--soft); max-width: 58ch; }
+
+/* a few rows of a real layout plan */
+.cs-plan table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.75rem; }
+.cs-plan th { text-align: left; font-weight: 400; font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); padding-bottom: 0.6rem; }
+.cs-plan td { border-top: 1px solid var(--rule); padding-block: 0.6rem; white-space: nowrap; }
+.cs-plan th:last-child, .cs-plan td:last-child { text-align: right; }
 
 /* problem section: keep the source ad about as tall as the copy beside it */
 .cs-rz-source { grid-column: 10 / span 3; }
@@ -583,6 +604,8 @@
   .cs-takeaways { grid-template-columns: 1fr; }
   .cs-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-ladder-src { grid-row: auto; grid-column: 1 / -1; max-width: 11rem; }
+  .cs-steps li { grid-template-columns: 2rem 1fr; row-gap: 0.6rem; }
+  .cs-steps h5, .cs-steps p { grid-column: 2; }
   .cs-rz-source { grid-column: 1 / -1; max-width: 16rem; }
   .cs-bar { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: 0.5rem; }
   .cs-bar-l { grid-column: 1 / -1; }

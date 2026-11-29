@@ -354,11 +354,11 @@
 
 /* method comparison — the source ad beside six captioned results */
 .cs-ladder {
-  margin-top: clamp(2.5rem, 6vh, 4rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  row-gap: clamp(1.5rem, 3.5vh, 2.25rem);
+  grid-template-columns: minmax(0, 0.62fr) repeat(5, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  row-gap: clamp(1rem, 2.4vh, 1.5rem);
   align-items: start;
 }
 .cs-ladder figure { margin: 0; }
@@ -366,17 +366,16 @@
 .pv-case .cs-ladder img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 .pv-case .cs-ladder figcaption {
   display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  margin-top: 0.75rem;
-  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
-  line-height: 1.4;
+  grid-template-columns: 1.25rem 1fr;
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
   letter-spacing: 0;
   text-transform: none;
   color: var(--soft);
-  max-width: 34ch;
 }
 .pv-case .cs-ladder-src figcaption { display: block; font-size: 0.625rem; letter-spacing: var(--track); text-transform: uppercase; }
-.cs-ladder figcaption b { font-family: var(--mono); font-weight: 400; font-size: 0.75rem; line-height: 1.6; color: currentColor; opacity: 0.7; }
+.cs-ladder figcaption b { font-family: var(--mono); font-weight: 400; font-size: 0.6875rem; line-height: 1.5; color: currentColor; opacity: 0.7; }
 .cs-ladder-note { margin-top: 1.5rem; font-size: 0.625rem; letter-spacing: var(--track); color: var(--soft); }
 
 /* how-it-works — numbered stages, title left, explanation right */

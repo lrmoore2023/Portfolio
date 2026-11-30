@@ -49,3 +49,19 @@ node scripts/verify-cases.mjs --demo      # screenshot sweep into scripts/shots/
 ```
 
 To add or swap an audio example, edit the `SETS` list in `scripts/build-case-assets.mjs` and re-run it with `audio`; the players are built from `public/projects/artist-lora/manifest.json`.
+
+## Password gate
+
+The deployed site sits behind `worker/index.js`. Visitors without the access
+cookie get the landing page (`gate.html`, `src/gate.js`, `src/styles/gate.css`)
+and can reach only that page's bundles, the fonts, `og.png`, `robots.txt` and
+`resume.pdf`. The case studies (`index.html`, `/projects/*`, `/about/*`) are
+served only after the password is entered; access lasts 30 days per browser.
+
+- The repo stores only the SHA-256 of the password (`PASSWORD_SHA256` in the
+  worker). To change it, replace that hash, or set a `SITE_PASSWORD` secret
+  with `npx wrangler secret put SITE_PASSWORD` (the secret wins).
+- `npm run dev` serves the site without the gate; open `/gate.html` there to
+  work on the landing page. To run the real gate locally: `npm run build`,
+  then `npx wrangler dev`.
+- `/__lock` signs the current browser out.

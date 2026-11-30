@@ -1,10 +1,14 @@
 {
-  // Cloudflare Workers config for serving the built static site.
-  // `vite build` outputs to ./dist, which Workers serves directly as static assets.
+  // Cloudflare Workers config. `vite build` outputs to ./dist, which is served
+  // as static assets behind worker/index.js — the password gate. The worker
+  // runs before every asset request so nothing protected is served without it.
   "name": "liammoore-portfolio",
+  "main": "worker/index.js",
   "compatibility_date": "2025-01-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     // Serve index.html for unknown paths so the single-page site never 404s.
     "not_found_handling": "single-page-application"
   }

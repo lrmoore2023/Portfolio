@@ -1,3 +1,3 @@
-// Branch flag — true on main while the site is under construction.
-// Nothing else goes in this file; dev never edits it so merges stay clean.
-export const WIP_MODE = true
+// Branch flag — set true to put the Work in Progress page in front of the site.
+// Off since launch: the password gate (worker/index.js) now guards the site.
+export const WIP_MODE = false

@@ -20,7 +20,7 @@ const H = 900
 const TMP = 'scripts/.cover-frames'
 const names = process.argv.slice(2).length ? process.argv.slice(2) : ['resize', 'artist-lora', 'minimax']
 // the poster is a resolved moment of each loop, not its (sometimes empty) first frame
-const POSTER_AT = { resize: 0.9, 'artist-lora': 0, minimax: 5.6 }
+const POSTER_AT = { resize: 0.2, 'artist-lora': 0, minimax: 5.6 }
 // dense line art compresses badly — give the ridgeline loop a higher CRF
 const CRF = { 'artist-lora': 31 }
 

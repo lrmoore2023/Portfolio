@@ -378,6 +378,18 @@
 .cs-ladder figcaption b { font-family: var(--mono); font-weight: 400; font-size: 0.6875rem; line-height: 1.5; color: currentColor; opacity: 0.7; }
 .cs-ladder-note { margin-top: 1.5rem; font-size: 0.625rem; letter-spacing: var(--track); color: var(--soft); }
 
+/* rows of real ads at one shared height: each figure grows by its aspect ratio */
+.cs-adrow { display: flex; align-items: flex-start; gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 6vh, 4rem); }
+.cs-adpair { display: flex; align-items: flex-start; gap: clamp(0.5rem, 1vw, 0.9rem); flex: var(--a) 1 0; min-width: 0; }
+.cs-adrow figure { flex: var(--a) 1 0; min-width: 0; margin: 0; }
+.cs-adrow--three { gap: clamp(0.75rem, 1.4vw, 1.25rem); }
+.pv-case .cs-adrow img { display: block; width: 100%; height: auto; }
+.pv-case .cs-adrow--three figcaption {
+  display: grid; grid-template-columns: 1.25rem 1fr; margin-top: 0.6rem;
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem); line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--soft);
+}
+.cs-adrow figcaption b { font-family: var(--mono); font-weight: 400; font-size: 0.75rem; line-height: 1.6; opacity: 0.7; }
+
 /* how-it-works — numbered stages, title left, explanation right */
 .cs-steps { list-style: none; margin-top: clamp(2.5rem, 6vh, 4rem); }
 .cs-steps li {
@@ -634,6 +646,9 @@
   .cs-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-ladder-src { grid-row: auto; grid-column: 1 / -1; max-width: 11rem; }
   .cs-steps li { grid-template-columns: 2rem 1fr; row-gap: 0.6rem; }
+  .cs-adrow { flex-direction: column; gap: 1.5rem; }
+  .cs-adpair { width: 100%; }
+  .cs-adrow--three figure { width: 100%; flex: none; }
   .cs-steps h5, .cs-steps p { grid-column: 2; }
   .cs-rz-source { grid-column: 1 / -1; max-width: 16rem; }
   .cs-bar { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: 0.5rem; }

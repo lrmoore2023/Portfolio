@@ -21,7 +21,7 @@ async function images() {
   const src = join(RAW, 'portfolio/paid-media-resizing')
   const demo = join(src, '01_interactive_demo/img')
   const out = join(PUB, 'resize')
-  for (const d of ['pool', 'layers', 'sheets']) mkdirSync(join(out, d), { recursive: true })
+  for (const d of ['pool', 'layers', 'sheets', 'ads']) mkdirSync(join(out, d), { recursive: true })
 
   const webp = async (from, to, { width, quality = 80, alpha = false, cropTop = 0, cropBottom = 0 } = {}) => {
     let img = sharp(from)
@@ -59,6 +59,25 @@ async function images() {
   total += await webp(pick('11_lora_selfcorrect'), join(out, 'sheets', 'correction.webp'), { quality: 84, cropTop: 50, cropBottom: 8 })
   total += await webp(pick('20_a12_visref'), join(out, 'sheets', 'visref-a.webp'), { quality: 84, cropTop: 50, cropBottom: 8 })
   total += await webp(pick('26_a12_visref'), join(out, 'sheets', 'visref-b.webp'), { quality: 84, cropTop: 50, cropBottom: 8 })
+  // real campaign creatives: designer-made versions in two aspect ratios, plus
+  // one image-model baseline (input → model output → designer version)
+  const ads = join(RAW, 'paid-media')
+  const pairs = join(ads, 'Pair-Similarity-Paid-Media-Evaluation')
+  const base = join(ads, 'Paid-Media-Baseline')
+  const AD = {
+    'redheads-9x16': join(pairs, 'Brand_Is_Everything_Redheads_portrait.png'),
+    'redheads-1x1': join(pairs, 'Brand_Is_Everything_Redheads_landscape.png'),
+    'audio-16x9': join(pairs, 'Stable_Audio_3.0_landscape.png'),
+    'audio-9x16': join(pairs, 'Stable_Audio_3.0_portrait.png'),
+    'brandfirst-mobile': join(pairs, 'website-brand-first_portrait.png'),
+    'brandfirst-tablet': join(pairs, 'website-brand-first_landscape.png'),
+    'sleep-1x1': join(base, 'Banner1_Input_Brand_Is_Everything_1x1_Thumbnail_Sleep-or-die.png'),
+    'sleep-16x9': join(base, 'Banner1_GoldStandard_Brand_Is_Everything_16x9_Thumbnail_Sleep-or-die.png'),
+    'sleep-model': join(base, 'Banner1_Output_NanoBanana2.png'),
+  }
+  for (const [name, file] of Object.entries(AD)) {
+    total += await webp(file, join(out, 'ads', `${name}.webp`), { width: 1280, quality: 84 })
+  }
   console.log(`images: ${total} KB`)
 }
 

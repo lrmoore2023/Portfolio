@@ -44,9 +44,10 @@ async function initRadarCoverHarness() {
 
 async function initCoverHarness(name) {
   document.body.innerHTML = '<canvas width="1600" height="900" style="position:fixed;inset:0;width:100%;height:100%"></canvas>'
-  const { drawCover } = await import('./js/cover-scenes.js')
+  const { drawCover, preloadCover } = await import('./js/cover-scenes.js')
   const canvas = document.querySelector('canvas')
   await document.fonts.ready
+  await preloadCover(name)
   drawCover(canvas, name, 0)
   window.__coverSeek = (t) => { drawCover(canvas, name, t); return true }
 }

@@ -10,42 +10,54 @@ const TAU = Math.PI * 2
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
 const lerp = (a, b, k) => a + (b - a) * k
 
-// ---- resize: one artboard, four aspect ratios, layers re-laid-out each time
-const FORMATS = [
-  { label: '4:5', w: 480, h: 600, layers: [[0.08, 0.08, 0.5, 0.1], [0.08, 0.36, 0.84, 0.3], [0.5, 0.06, 0.42, 0.26], [0.08, 0.72, 0.4, 0.2], [0.62, 0.8, 0.3, 0.1]] },
-  { label: '16:9', w: 640, h: 360, layers: [[0.05, 0.1, 0.26, 0.12], [0.05, 0.3, 0.5, 0.42], [0.62, 0.1, 0.32, 0.5], [0.72, 0.5, 0.24, 0.4], [0.05, 0.8, 0.2, 0.1]] },
-  { label: '1:1', w: 520, h: 520, layers: [[0.08, 0.08, 0.4, 0.1], [0.08, 0.3, 0.84, 0.28], [0.54, 0.06, 0.38, 0.2], [0.5, 0.62, 0.42, 0.3], [0.08, 0.82, 0.3, 0.1]] },
-  { label: '9:16', w: 360, h: 640, layers: [[0.1, 0.06, 0.6, 0.07], [0.1, 0.2, 0.8, 0.2], [0.1, 0.44, 0.8, 0.24], [0.3, 0.7, 0.6, 0.18], [0.1, 0.9, 0.36, 0.05]] },
-]
+// ---- resize: real campaign ads, each shown in the two shapes a designer made.
+// The frame changes shape inside a pair and holds its shape between pairs, so
+// the only thing that moves at any moment is either the layout or the ad.
+const ADS = ['redheads-9x16', 'redheads-1x1', 'sleep-1x1', 'sleep-16x9', 'audio-16x9', 'audio-9x16', 'brandfirst-mobile', 'brandfirst-tablet']
+const adImgs = []
+function loadAds() {
+  return Promise.all(ADS.map((n, i) => new Promise((res, rej) => {
+    const im = new Image()
+    im.onload = () => { adImgs[i] = im; res() }
+    im.onerror = rej
+    im.src = `/projects/resize/ads/${n}.webp`
+  })))
+}
+const fitBox = (im) => {
+  const a = im.naturalWidth / im.naturalHeight
+  // the 3:4 grid card only shows the middle ~640 px of the 1600-wide frame
+  const h = Math.min(560, 480 / a)
+  return [h * a, h]
+}
+function coverDraw(ctx, im, x, y, w, h, alpha) {
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight)
+  const sw = w / s, sh = h / s
+  ctx.globalAlpha = alpha
+  ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h)
+  ctx.globalAlpha = 1
+}
 function resize(ctx, t, W, H) {
-  const seg = LOOP / FORMATS.length
-  const i = Math.floor(t / seg) % FORMATS.length
-  const k = ease(Math.min(1, ((t % seg) / seg) / 0.45))
-  const a = FORMATS[i], b = FORMATS[(i + 1) % FORMATS.length]
-  // hold on `a` for the back half of the previous segment: morph a→b up front
-  const w = lerp(a.w, b.w, k), h = lerp(a.h, b.h, k)
-  const x = (W - w) / 2, y = (H - h) / 2
+  if (adImgs.length < ADS.length) return
+  const seg = LOOP / ADS.length
+  const i = Math.floor(t / seg) % ADS.length
+  // hold for the first 45% of the segment, then move to the next image
+  const k = ease(Math.max(0, Math.min(1, ((t % seg) / seg - 0.45) / 0.55)))
+  const A = adImgs[i], B = adImgs[(i + 1) % ADS.length]
+  const [aw, ah] = fitBox(A), [bw, bh] = fitBox(B)
+  const w = lerp(aw, bw, k), h = lerp(ah, bh, k)
+  const x = (W - w) / 2, y = (H - h) / 2 - 12
 
   // pasteboard guides through the artboard edges
-  ctx.strokeStyle = `rgba(${PAPER}, 0.07)`
+  ctx.strokeStyle = `rgba(${PAPER}, 0.08)`
   ctx.lineWidth = 1
   ctx.beginPath()
   for (const gx of [x, x + w]) { ctx.moveTo(Math.round(gx) + 0.5, 0); ctx.lineTo(Math.round(gx) + 0.5, H) }
   for (const gy of [y, y + h]) { ctx.moveTo(0, Math.round(gy) + 0.5); ctx.lineTo(W, Math.round(gy) + 0.5) }
   ctx.stroke()
 
-  ctx.fillStyle = '#191918'
-  ctx.fillRect(x, y, w, h)
-  a.layers.forEach((la, n) => {
-    const lb = b.layers[n]
-    const r = la.map((v, j) => lerp(v, lb[j], k))
-    const lx = x + r[0] * w, ly = y + r[1] * h, lw = r[2] * w, lh = r[3] * h
-    if (n === 1) { ctx.fillStyle = `rgba(${PAPER}, 0.92)`; ctx.fillRect(lx, ly, lw, lh) }
-    else if (n === 2 || n === 3) {
-      ctx.fillStyle = `rgba(${PAPER}, ${n === 2 ? 0.2 : 0.11})`; ctx.fillRect(lx, ly, lw, lh)
-      ctx.strokeStyle = `rgba(${PAPER}, 0.4)`; ctx.strokeRect(lx + 0.5, ly + 0.5, lw - 1, lh - 1)
-    } else { ctx.fillStyle = `rgba(${PAPER}, 0.5)`; ctx.fillRect(lx, ly, lw, lh) }
-  })
+  coverDraw(ctx, A, x, y, w, h, 1)
+  if (k > 0) coverDraw(ctx, B, x, y, w, h, k)
+
   // selection frame + handles
   ctx.strokeStyle = `rgba(${PAPER}, 0.9)`
   ctx.lineWidth = 1.5
@@ -58,7 +70,8 @@ function resize(ctx, t, W, H) {
   ctx.fillStyle = `rgba(${PAPER}, 0.6)`
   ctx.font = '500 15px "Cascadia Mono", Consolas, monospace'
   ctx.textAlign = 'center'
-  ctx.fillText(`${Math.round(w * 3)} × ${Math.round(h * 3)}`, W / 2, y + h + 34)
+  const cur = k < 0.5 ? A : B
+  ctx.fillText(`${cur.naturalWidth} × ${cur.naturalHeight}`, W / 2, y + h + 34)
 }
 
 // ---- artist LoRAs: ridgelines of a signal that keeps changing character
@@ -127,6 +140,9 @@ function minimax(ctx, t, W, H) {
 }
 
 export const SCENES = { resize, 'artist-lora': lora, minimax }
+
+// scenes that draw images need them loaded before the first frame
+export const preloadCover = (name) => (name === 'resize' ? loadAds() : Promise.resolve())
 
 export function drawCover(canvas, name, t) {
   const ctx = canvas.getContext('2d')

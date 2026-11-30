@@ -733,11 +733,18 @@
           <p class="cs-lede">Media campaigns ship one design in multiple aspect ratios. Somebody has to rebuild the layout for every one of them.</p>
           <p class="cs-body">Scaling an ad to a new aspect ratio poses new challenges. Keeping it visually appealing and stylistically coherent across layouts usually means a designer manually producing each one. This research asked whether a VLM could do what a designer does instead, moving each layer to where it belongs in the new aspect ratio to produce usable designs.</p>
         </div>
-        <figure class="cs-col-side cs-reveal cs-rz-source">
-          <img src="/projects/resize/source.webp" width="820" height="1024" alt="Portrait nutrition advert: the headline Good Nutrition on a red ground with two cut-out food photographs" loading="lazy" decoding="async" />
-          <figcaption>SOURCE AD — 4:5, EIGHT LAYERS</figcaption>
-        </figure>
       </div>
+      <div class="cs-adrow">
+        <div class="cs-adpair" style="--a:1.5625">
+          <figure class="cs-reveal" style="--a:0.5625"><img src="/projects/resize/ads/redheads-9x16.webp" width="1080" height="1920" alt="Brand is Everything advert for Redheads matches, portrait layout" loading="lazy" decoding="async" /><figcaption>9:16</figcaption></figure>
+          <figure class="cs-reveal" style="--a:1"><img src="/projects/resize/ads/redheads-1x1.webp" width="1080" height="1080" alt="The same Redheads advert laid out as a square" loading="lazy" decoding="async" /><figcaption>1:1</figcaption></figure>
+        </div>
+        <div class="cs-adpair" style="--a:2.3403">
+          <figure class="cs-reveal" style="--a:0.5625"><img src="/projects/resize/ads/audio-9x16.webp" width="1080" height="1920" alt="Stable Audio 3.0 advert, portrait layout" loading="lazy" decoding="async" /><figcaption>9:16</figcaption></figure>
+          <figure class="cs-reveal" style="--a:1.7778"><img src="/projects/resize/ads/audio-16x9.webp" width="1280" height="720" alt="The same Stable Audio 3.0 advert laid out as a landscape banner" loading="lazy" decoding="async" /><figcaption>16:9</figcaption></figure>
+        </div>
+      </div>
+      <p class="cs-ladder-note cs-reveal">TWO CAMPAIGN ADS, EACH LAID OUT BY A DESIGNER IN TWO ASPECT RATIOS</p>
     </section>
 
     <section class="cs-section">
@@ -755,7 +762,8 @@
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">The system never edits pixels directly. It writes a plan that says where each layer of the ad should sit at the new size, then renders that plan. Five stages turn one source ad into a few layouts worth showing a designer.</p>
+          <p class="cs-body">The obvious alternative is to ask an image model to redraw the whole ad at the new size. That regenerates every pixel, so the content can change. In the example below it added a line of text that was never in the ad.</p>
+          <p class="cs-body">This system never edits pixels directly. It writes a plan that says where each layer of the ad should sit at the new size, then renders that plan. Five stages turn one source ad into a few layouts worth showing a designer.</p>
         </div>
         <figure class="cs-col-side cs-plan cs-reveal">
           <table>
@@ -769,6 +777,11 @@
           </table>
           <figcaption>FOUR ROWS OF A REAL PLAN — THE LAYOUT IN THE DEMO BELOW</figcaption>
         </figure>
+      </div>
+      <div class="cs-adrow cs-adrow--three">
+        <figure class="cs-reveal" style="--a:1"><img src="/projects/resize/ads/sleep-1x1.webp" width="1080" height="1080" alt="Square Brand is Everything advert, Sleep or Die episode" loading="lazy" decoding="async" /><figcaption><b>1</b>Source ad, 1:1</figcaption></figure>
+        <figure class="cs-reveal" style="--a:1.7902"><img src="/projects/resize/ads/sleep-model.webp" width="1024" height="572" alt="Landscape version produced by an image model, with an added line reading Episode 1: Sleep or Die" loading="lazy" decoding="async" /><figcaption><b>2</b>An image model asked to resize it to 16:9</figcaption></figure>
+        <figure class="cs-reveal" style="--a:1.7778"><img src="/projects/resize/ads/sleep-16x9.webp" width="1280" height="720" alt="Landscape version of the same advert made by a designer" loading="lazy" decoding="async" /><figcaption><b>3</b>The designer&rsquo;s 16:9 version</figcaption></figure>
       </div>
       <ol class="cs-steps">
         <li class="cs-reveal"><span>01</span><h5>Split into layers</h5><p>The ad arrives as separate transparent layers such as the background, photos, headline, body text and logo. Each one can be moved and resized on its own.</p></li>

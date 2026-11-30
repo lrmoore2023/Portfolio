@@ -55,10 +55,6 @@
           <span class="line"><span class="line-inner">LIAM</span></span>
           <span class="line"><span class="line-inner">MOORE</span></span>
         </h1>
-        <p class="hero-tagline">
-          <span class="line"><span class="line-inner">Researching what new models can do.</span></span>
-          <span class="line"><span class="line-inner">Making things people want to look at.</span></span>
-        </p>
         <div class="hero-bottom">
           <div class="hero-meta">
             <p class="hero-meta-item">Creative Technology&nbsp;&nbsp;×&nbsp;&nbsp;AI Research&nbsp;&nbsp;×&nbsp;&nbsp;Engineering</p>
@@ -149,7 +145,7 @@
         </li>
 
         <li class="project" data-cursor-label="OPEN"
-            data-title="MiniMax-H3 on Eight GPUs"
+            data-title="MiniMax-H3, 8 GPU Inference In ComfyUI"
             data-category="Inference Engineering"
             data-year="2026"
             data-role="Architecture, Verification, Deployment"
@@ -158,7 +154,7 @@
             data-description="MiniMax-H3 took 20.7 minutes to generate a 15-second video on one GPU. This project splits the work across eight GPUs inside the standard ComfyUI interface, making it 10.5&times; faster with output identical to the single-GPU result.">
           <div class="cover c-minimax"><div class="cover-media"><div class="cover-art"><video class="cover-video" width="1600" height="900" muted loop playsinline preload="none" poster="/projects/minimax/cover-poster.webp" data-src="/projects/minimax/cover.mp4" aria-hidden="true"></video></div></div><span class="cover-num" aria-hidden="true">05</span></div>
           <div class="project-meta">
-            <h3 class="project-title">MiniMax-H3 on Eight GPUs</h3>
+            <h3 class="project-title">MiniMax-H3, 8 GPU Inference In ComfyUI</h3>
             <span class="project-cat">Inference Engineering</span>
             <span class="project-year">2026</span>
           </div>
@@ -1069,7 +1065,7 @@
 
   </template>
 
-  <!-- ============ CASE STUDY — MINIMAX-H3 ON EIGHT GPUS ============
+  <!-- ============ CASE STUDY — MINIMAX-H3, 8 GPU INFERENCE IN COMFYUI ============
        The race is driven by case-minimax.js; the rest is static. -->
   <template id="case-minimax">
 
@@ -1172,35 +1168,9 @@
       </div>
     </section>
 
-    <section class="cs-section">
-      <div class="cs-head cs-reveal">
-        <span class="cs-kicker">05 — The Bug</span>
-        <h4 class="cs-h">Sessions crashed a minute after launch</h4>
-      </div>
-      <div class="cs-grid">
-        <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Sessions crashed about a minute after launch, on some nodes and not others, which first looked like faulty hardware. Watching the filesystem showed the cause. A system process cleared the job&rsquo;s shared memory eleven to sixteen seconds after every start, after the background process had already mounted it. The fix was to wait for that clean-up to finish before mounting.</p>
-        </div>
-      </div>
-      <ol class="cs-tl cs-reveal">
-        <li style="--t:0"><span>0 s</span>Job starts</li>
-        <li style="--t:.15" class="is-hit"><span>11&ndash;16 s</span>Shared memory swept</li>
-        <li style="--t:.78"><span>70 s</span>File not found</li>
-        <li style="--t:1" class="is-fix"><span>90 s</span>Fix. Wait, then mount</li>
-      </ol>
-    </section>
-
-    <section class="cs-section">
-      <div class="cs-stats cs-stats--proof">
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>901</span><span class="cs-stat-l">Generations in daily use</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n">132<sup>S</sup></span><span class="cs-stat-l">Median sampling time</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n">2.5<sup>S</sup></span><span class="cs-stat-l">Median decode, 362 frames</span></div>
-      </div>
-    </section>
-
     <footer class="cs-end">
       <span>MADE AT STABILITY AI — BUILT WITH CLAUDE CODE</span>
-      <span>MINIMAX-H3 ON EIGHT GPUS</span>
+      <span>MINIMAX-H3, 8 GPU INFERENCE IN COMFYUI</span>
       <button class="cs-close-end" type="button" data-cursor>CLOSE PROJECT&nbsp;↑</button>
     </footer>
 

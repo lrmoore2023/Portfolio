@@ -5,6 +5,9 @@ export default defineConfig({
   base: './',
   build: {
     rollupOptions: {
+      // index.html is the site; gate.html is the password landing page the
+      // worker serves to signed-out visitors
+      input: { main: 'index.html', gate: 'gate.html' },
       output: {
         manualChunks: {
           three: ['three'],

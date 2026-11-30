@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liam Moore — Creative Technologist &amp; AI Researcher</title>
+  <meta name="description" content="Liam Moore is a creative technologist and AI researcher at Stability AI. The portfolio is password protected." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141412'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='bold' fill='%23F5F3F4' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E" />
+  <meta name="author" content="Liam Moore" />
+  <meta name="theme-color" content="#F5F3F4" />
+  <meta property="og:title" content="Liam Moore — Creative Technologist &amp; AI Researcher" />
+  <meta property="og:description" content="Creative Technology × AI Research × Engineering." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.png" />
+  <link rel="preload" href="/fonts/ppneuemontreal-medium.otf" as="font" type="font/otf" crossorigin />
+  <link rel="preload" href="/fonts/ppneuemontreal-book.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/gate.css" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-theme="light">
+
+  <!-- Landing page shown until the password is entered (worker/index.js). -->
+  <div class="gate">
+    <canvas class="gate-canvas" aria-hidden="true"></canvas>
+
+    <header class="gate-top">
+      <span class="gate-brand" data-gate-reveal>LM<span class="gate-brand-c">©</span></span>
+      <span class="gate-status label" data-gate-reveal><i class="gate-dot" aria-hidden="true"></i><span data-gate-status>Portfolio&nbsp;—&nbsp;Private</span></span>
+    </header>
+
+    <main class="gate-main">
+      <div class="gate-id">
+        <h1 class="gate-name">
+          <span class="line"><span class="line-inner">LIAM</span></span>
+          <span class="line"><span class="line-inner">MOORE</span></span>
+        </h1>
+        <p class="gate-role"><span class="line"><span class="line-inner">Creative Technologist &amp; AI Researcher</span></span></p>
+        <p class="gate-bio" data-gate-reveal>Researcher and creative technologist on Stability AI&rsquo;s Audio Research team. Previously on Stability&rsquo;s Applied Research team, with past work at Vidsy and Saatchi &amp; Saatchi.</p>
+      </div>
+
+      <div class="gate-side">
+        <form class="gate-form" data-gate-form data-gate-reveal novalidate>
+          <label class="label" for="gate-pw">Enter the password to view the work</label>
+          <div class="gate-field" data-gate-field>
+            <input id="gate-pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-msg" data-cursor />
+            <button type="submit" data-cursor>Enter&nbsp;↵</button>
+          </div>
+          <p class="gate-msg" id="gate-msg" role="status" aria-live="polite" data-gate-msg>No password? <a href="mailto:lrmoore2023@gmail.com?subject=Portfolio%20access">Email me</a> and I&rsquo;ll send it.</p>
+        </form>
+
+      </div>
+    </main>
+
+    <footer class="gate-bottom" data-gate-reveal>
+      <nav class="gate-links">
+        <a href="mailto:lrmoore2023@gmail.com" data-cursor>Email&nbsp;↗</a>
+        <a href="https://www.linkedin.com/in/liam-moore-eng/" target="_blank" rel="noopener" data-cursor>LinkedIn&nbsp;↗</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener" data-cursor>Resume&nbsp;↗</a>
+      </nav>
+      <span class="gate-fields label">Creative Technology&nbsp;×&nbsp;AI Research&nbsp;×&nbsp;Engineering</span>
+    </footer>
+
+    <span class="gate-wipe" aria-hidden="true" data-gate-wipe></span>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script type="module" src="/src/gate.js"></script>
+</body>
+</html>

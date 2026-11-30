@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Source for public/resume.pdf. Edit here, then run: node scripts/build-resume.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liam Moore — Resume</title>
+<style>
+  @font-face { font-family: 'PP Neue Montreal'; src: url('../public/fonts/ppneuemontreal-book.otf'); font-weight: 400; }
+  @font-face { font-family: 'PP Neue Montreal'; src: url('../public/fonts/ppneuemontreal-medium.otf'); font-weight: 500; }
+  @font-face { font-family: 'PP Neue Montreal'; src: url('../public/fonts/ppneuemontreal-bold.otf'); font-weight: 700; }
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; }
+  body {
+    background: #F5F3F4;
+    color: #141412;
+    font-family: 'PP Neue Montreal', Helvetica, Arial, sans-serif;
+    font-size: 11.2px;
+    line-height: 1.36;
+    padding: 32px 57px 26px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; border-bottom: 1.6px solid #141412; }
+  h1 { font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+  .title { margin-top: 8px; font-size: 15px; letter-spacing: 0.08em; }
+  .contact { text-align: right; font-size: 10.8px; line-height: 1.5; }
+  h2 { margin-top: 11px; padding-bottom: 5px; border-bottom: 1px solid #9c9a9a; font-size: 10.3px; font-weight: 700; letter-spacing: 0.24em; }
+  h2 + * { margin-top: 7px; }
+  ul { list-style: none; }
+  /* inline bullet with a hanging indent keeps PDF text in reading order */
+  li { padding-left: 12px; text-indent: -12px; margin-top: 2px; }
+  li::before { content: '•'; display: inline-block; width: 12px; text-indent: 0; font-size: 9px; }
+  .summary ul { margin-top: 4px; }
+  .role { margin-top: 6px; }
+  h2 + .role { margin-top: 7px; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .role-head b { font-weight: 700; font-size: 11.8px; }
+  .role-head span { font-size: 11.8px; }
+  .role-head time { font-size: 10.8px; white-space: nowrap; }
+  .skills { display: grid; grid-template-columns: 128px 1fr; column-gap: 14px; row-gap: 4px; }
+  .skills dt { font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .item { margin-top: 6px; }
+  h2 + .item { margin-top: 7px; }
+  .item b { display: block; font-weight: 500; font-size: 11.8px; }
+  .item span { font-size: 10.6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>LIAM MOORE</h1>
+      <p class="title">AI RESEARCHER &amp; CREATIVE TECHNOLOGIST</p>
+    </div>
+    <p class="contact">416-659-5705<br>lrmoore2023@gmail.com<br>linkedin.com/in/liam-moore-eng<br><span id="portfolio">liam-moore-portfolio.com</span></p>
+  </header>
+
+  <section class="summary">
+    <h2>SUMMARY</h2>
+    <p>Researcher and creative technologist at Stability AI, working across generative model research and applied AI development. Experience spans model architectures, autoencoders, LoRA and post-training, model evaluation, and the development of trained models and production systems.</p>
+    <ul>
+      <li>Trained and delivered models for client engagements and built production pipelines and internal tools at Stability AI</li>
+      <li>Contributed to AI-driven campaign work at Saatchi &amp; Saatchi, recognized with a Bronze Lion at Cannes Lions 2025</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>EXPERIENCE</h2>
+
+    <div class="role">
+      <div class="role-head"><p><b>Creative Technologist, AI Audio Research</b><span> · Stability AI</span></p><time>Jul 2026 - Present · Toronto (Remote)</time></div>
+      <ul>
+        <li>Conduct research into generative audio models, exploring model architectures, autoencoder design, LoRA &amp; fine-tuning to investigate new approaches to model development</li>
+        <li>Design and evaluate experiments to understand model capabilities, assess different approaches, and identify promising directions for further research and development</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head"><p><b>Creative Technologist, Applied Research</b><span> · Stability AI</span></p><time>Jan 2026 - Jul 2026 · Toronto (Remote)</time></div>
+      <ul>
+        <li>Conducted capability research across diffusion, pixel-space, LLM, and VLM models, designing post-training experiments (SFT, full fine-tuning, GRPO, RLHF) and held-out evaluations to assess model capabilities and inform production decisions</li>
+        <li>Developed and delivered custom-trained models for client engagements, spanning dataset preparation, training scripts and adapters, GPU-cluster training, and production handoff. Built production pipelines and internal tools for research and client-facing teams</li>
+        <li>Built an agentic RAG system for research discovery, integrating ChromaDB vector retrieval, a SQLite knowledge base, FastAPI, and an MCP server, with LLM-as-judge evaluation and self-hosted Qwen inference through vLLM</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head"><p><b>Creative Technologist (Contract)</b><span> · Vidsy</span></p><time>Oct 2025 - Dec 2025 · Remote</time></div>
+      <ul>
+        <li>Built and shipped 6 AI-driven internal tools for the creative team in rapid prototyping sprint cycles; tools validated by the team were handed to Engineering for full production build-out</li>
+        <li>Deployed and configured n8n workflow automations supporting day-to-day creative production</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head"><p><b>Creative Technologist</b><span> · Saatchi &amp; Saatchi</span></p><time>Nov 2024 - Oct 2025 · Toronto</time></div>
+      <ul>
+        <li>Designed AI-driven workflows and solutions for client projects across 10+ brands</li>
+        <li>Bridged creative and engineering teams to realize project concepts; advised leadership on AI adoption and pipeline integration</li>
+        <li>Contributed to an AI-driven campaign awarded a Bronze Lion at Cannes 2025</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head"><p><b>Digital Designer (Internship)</b><span> · Saatchi &amp; Saatchi</span></p><time>Apr 2024 - Nov 2024 · Toronto</time></div>
+      <ul>
+        <li>Updated client mobile and desktop designs in Figma and delivered assets for development integration; worked with senior leadership to implement AI technologies within company pipelines</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head"><p><b>Fundraising Coordinator</b><span> · Liam's Light</span></p><time>2010 - 2019 · Toronto</time></div>
+      <ul>
+        <li>Raised $680K for clinical transplant research at The Hospital for Sick Children through annual fundraising events and donor outreach</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>SKILLS</h2>
+    <dl class="skills">
+      <dt>AI / ML Research</dt>
+      <dd>Model architecture research · Model training &amp; post-training (SFT, full fine-tuning, LoRA, GRPO, RLHF, reward modeling, preference optimization) · Autoencoders · Experiment design &amp; ablation studies · Capability &amp; human-preference evaluation · Diffusion models · LLMs · VLMs · Image, video &amp; audio generation</dd>
+      <dt>Engineering &amp; AI Systems</dt>
+      <dd>Python · PyTorch · GPU-cluster training · Multi-GPU inference · SLURM · vLLM · Training &amp; inference pipelines · Retrieval-augmented generation (RAG) · Vector databases (ChromaDB) · AI agents &amp; multi-agent orchestration · FastAPI · MCP servers · TypeScript · SQL (SQLite) · Git · Claude Code · n8n · Internal tool development</dd>
+      <dt>Creative Technology</dt>
+      <dd>ComfyUI · AI Toolkit · AI prototyping · AI image, video &amp; audio workflows · Adobe Creative Cloud · Figma · Blender · Digital audio workstations (DAWs)</dd>
+    </dl>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>EDUCATION</h2>
+      <div class="item"><b>Certificate, UX/UI Design</b><span>University of Toronto · 2023</span></div>
+      <div class="item"><b>BA, East Asian Studies (Minor in Music)</b><span>Western University · 2019 - 2023</span></div>
+    </section>
+    <section>
+      <h2>AWARDS</h2>
+      <div class="item"><b>Bronze Lion, Cannes Lions</b><span>AI-driven campaign, Saatchi &amp; Saatchi · 2025</span></div>
+      <div class="item"><b>ARCT Piano Certification</b><span>The Royal Conservatory of Music · 2018</span></div>
+    </section>
+  </div>
+</body>
+</html>

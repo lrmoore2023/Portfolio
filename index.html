@@ -114,7 +114,7 @@
 
         <li class="project" data-cursor-label="OPEN"
             data-title="Artist LoRAs on Stable Audio 3"
-            data-category="Audio Research — Fine-tuning"
+            data-category="Fine-Tuning — Research"
             data-year="2026"
             data-role="Research Lead, Experiment Design, Evaluation"
             data-stack="Stable Audio 3 — LoRA — MERT — CLAP — Blind A/B"
@@ -123,7 +123,7 @@
           <div class="cover c-lora"><div class="cover-media"><div class="cover-art"><video class="cover-video" width="1600" height="900" muted loop playsinline preload="none" poster="/projects/artist-lora/cover-poster.webp" data-src="/projects/artist-lora/cover.mp4" aria-hidden="true"></video></div></div><span class="cover-num" aria-hidden="true">03</span></div>
           <div class="project-meta">
             <h3 class="project-title">Artist LoRAs on Stable Audio 3</h3>
-            <span class="project-cat">Audio Research — Fine-tuning</span>
+            <span class="project-cat">Fine-Tuning — Research</span>
             <span class="project-year">2026</span>
           </div>
         </li>
@@ -135,7 +135,7 @@
             data-role="Architecture, Agent &amp; Pipeline Engineering, Frontend"
             data-stack="Python — FastAPI — ChromaDB — vLLM — Next.js"
             data-case="case-research-radar"
-            data-description="An agentic research-discovery system built at Stability AI. Six sources swept every six hours — deduplicated, gated for relevance, scored for impact — feeding a chat that goes and looks for itself when the local knowledge base can't answer.">
+            data-description="An agentic research-discovery system. Six sources are pulled every six hours, deduplicated, and scored for impact and relevance, alongside a chat feature that investigates further sources online at the request of a user.">
           <div class="cover c3"><div class="cover-media"><div class="cover-art"><video class="cover-video" width="1600" height="900" muted loop playsinline preload="none" poster="/projects/research-radar/cover-poster.webp" data-src="/projects/research-radar/cover.mp4" aria-hidden="true"></video></div></div><span class="cover-num" aria-hidden="true">04</span></div>
           <div class="project-meta">
             <h3 class="project-title">Research Radar</h3>
@@ -488,13 +488,13 @@
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">01 — The Firehose</span>
-        <h4 class="cs-h">Nobody can read it all</h4>
+        <span class="cs-kicker">01 — The Problem</span>
+        <h4 class="cs-h">More research than anyone can read</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-lede">Every morning the field publishes more than anyone can read. Papers, models, datasets, repos — six firehoses pointed at one team.</p>
-          <p class="cs-body">At a frontier lab, missing the right paper by a week has a real cost — and so does reading everything, because the price of that is your week. Research Radar began as a simple question: what if the reading list could assemble itself, and argue for its own ordering?</p>
+          <p class="cs-lede">Every day the field publishes more than anyone can read. Papers, models, datasets, repos and more.</p>
+          <p class="cs-body">At a frontier lab, missing the right paper by a week has a real cost, but so does reading everything. Research Radar began as a question. What if the reading list could assemble itself, and argue for its own ordering?</p>
         </div>
         <figure class="cs-col-side cs-reveal cs-ticker">
           <div class="cs-ticker-mask" aria-hidden="true">
@@ -517,38 +517,19 @@
               <li>2506.03698 — Structured State Duplication in SSM Hybrids</li>
             </ul>
           </div>
-          <figcaption>ONE MORNING ON ARXIV — TITLES, UNREAD</figcaption>
+          <figcaption>NEW PAPER TITLES FROM ONE MORNING</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">02 — The Radar</span>
-        <h4 class="cs-h">A system that reads the field for you</h4>
+        <span class="cs-kicker">02 — How It Works</span>
+        <h4 class="cs-h">From six sources to one feed</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">It sweeps six sources every six hours: arXiv, GitHub, Hugging Face, Papers with Code, Semantic Scholar, and the community. Everything it finds is deduplicated, judged for relevance against the shape of the field, and scored for impact. Most of it is rejected — that&rsquo;s the point. What survives becomes a knowledge base you can talk to.</p>
-        </div>
-      </div>
-      <figure class="cs-radar cs-reveal">
-        <div class="cs-radar-stage">
-          <img class="cs-radar-poster" src="/projects/research-radar/radar-poster.webp" width="1600" height="900" alt="Radar constellation — research papers swept, scored and clustered as points of light" loading="lazy" decoding="async" />
-          <canvas class="cs-radar-canvas" aria-hidden="true"></canvas>
-        </div>
-        <figcaption>THE SWEEP — SIX SOURCES, EVERY SIX HOURS</figcaption>
-      </figure>
-    </section>
-
-    <section class="cs-section">
-      <div class="cs-head cs-reveal">
-        <span class="cs-kicker">03 — The Pipeline</span>
-        <h4 class="cs-h">Six sources, one judgment</h4>
-      </div>
-      <div class="cs-grid">
-        <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Relevance isn&rsquo;t a keyword list — each candidate is judged against the clusters the field actually forms. And impact is one formula that adapts to what it&rsquo;s scoring: citations mean nothing for a day-old repo, stars mean nothing for a paper.</p>
+          <p class="cs-body">It pulls from six sources every six hours. These are arXiv, GitHub, Hugging Face, Papers with Code, Semantic Scholar, and the community. Everything it finds is deduplicated, judged for relevance against the field, and scored for impact. Many things are rejected, and what survives becomes a knowledge base you can talk to.</p>
         </div>
       </div>
       <div class="cs-flow cs-reveal" data-flow aria-hidden="true">
@@ -564,7 +545,7 @@
         <div class="cs-flow-spine">
           <span class="cs-flow-chip is-stage">DEDUPE</span>
           <span class="cs-flow-link"></span>
-          <span class="cs-flow-chip is-stage">GATE</span>
+          <span class="cs-flow-chip is-stage">RELEVANCE</span>
           <span class="cs-flow-link"></span>
           <span class="cs-flow-chip is-stage">SCORE</span>
           <span class="cs-flow-link"></span>
@@ -576,25 +557,21 @@
           <span class="cs-flow-chip is-stage is-serve">SERVE<span class="cs-flow-caret" aria-hidden="true"></span></span>
         </div>
       </div>
-      <div class="cs-grid">
-        <div class="cs-col-main cs-reveal">
-          <ol class="cs-pipeline">
-            <li><span>01</span>Ingest — six sources, every six hours, rate-limit aware</li>
-            <li><span>02</span>Dedupe — one entry per work, however many places it surfaced</li>
-            <li><span>03</span>Gate — cluster-aware relevance, judged against the shape of the field</li>
-            <li><span>04</span>Score — one impact formula, adaptive to papers, models, datasets and repos</li>
-            <li><span>05</span>Store — dual-write to SQLite and ChromaDB, committed as one or not at all</li>
-            <li><span>06</span>Serve — REST, MCP, and a chat that narrates its own search</li>
-          </ol>
-        </div>
-      </div>
+      <ol class="cs-steps">
+        <li class="cs-reveal"><span>01</span><h5>Fetch</h5><p>All six sources are fetched every six hours, staying within each source&rsquo;s rate limits.</p></li>
+        <li class="cs-reveal"><span>02</span><h5>Deduplicate</h5><p>The same work often appears as a paper, a repo and a model page. These are merged into one entry.</p></li>
+        <li class="cs-reveal"><span>03</span><h5>Check relevance</h5><p>Relevance is not a keyword match. Each new item is compared against the topic clusters already in the knowledge base, and is kept only if it fits one of them.</p></li>
+        <li class="cs-reveal"><span>04</span><h5>Score impact</h5><p>One formula scores every kind of item, using the signal that fits it. A paper is scored mainly on citations and a repo on stars, since a new repo has no citations and a paper has no stars.</p></li>
+        <li class="cs-reveal"><span>05</span><h5>Store</h5><p>Each entry is written to a SQLite database and a ChromaDB search index together.</p></li>
+        <li class="cs-reveal"><span>06</span><h5>Serve</h5><p>Entries are available through the feed, a REST API, an MCP server and the chat.</p></li>
+      </ol>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">04 — The Agent</span>
+        <span class="cs-kicker">03 — The Chat</span>
+        <h4 class="cs-h">The chat searches when it has no answer</h4>
       </div>
-      <p class="cs-statement cs-reveal">When it doesn&rsquo;t know, <em>it goes and looks.</em></p>
       <div class="cs-grid cs-agent-grid">
         <figure class="cs-term cs-reveal" data-term>
           <div class="cs-term-bar">
@@ -611,22 +588,22 @@
             <li class="cs-term-line" data-text="→ stored — sqlite + chroma, one transaction" data-pause="0.7"></li>
             <li class="cs-term-line is-answer" data-text="radar · Two papers from this week are directly relevant. The stronger result reports a 4× sampling speedup at matched fidelity, distilling a 50-step teacher into…"></li>
           </ol>
-          <figcaption>ACTIVE EXPLORATION — THIS ANSWER DIDN&rsquo;T EXIST LOCALLY FORTY SECONDS AGO</figcaption>
+          <figcaption>AGENT TRACE — SEARCHING ONLINE WHEN THE KNOWLEDGE BASE HAS NO MATCH</figcaption>
         </figure>
         <div class="cs-agent-copy cs-reveal">
-          <p class="cs-body">Ask about something the knowledge base hasn&rsquo;t seen and most systems shrug politely. The radar treats the gap as a task: search the sources, ingest what&rsquo;s new, gate it, score it — then answer, citing work that wasn&rsquo;t local a minute ago.</p>
+          <p class="cs-body">Ask about something the knowledge base hasn&rsquo;t seen and the tool searches online for more sources. What it finds goes through the same pipeline as everything else, and the answer then cites the new work.</p>
         </div>
       </div>
     </section>
 
     <section class="cs-section cs-section--light">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">05 — The Product</span>
-        <h4 class="cs-h">The front of the system</h4>
+        <span class="cs-kicker">04 — The Interface</span>
+        <h4 class="cs-h">Feed, chat and license view</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">Not a cron job — a product people open every morning. A feed you can sort by impact, recency, stars or citations. Detail pages that tell you at a glance whether you&rsquo;re allowed to use the thing. A chat that narrates its own search while it streams.</p>
+          <p class="cs-body">The feed can be sorted by impact, recency, stars or citations. Each entry&rsquo;s license is shown beside it, so it is easy to see what can legally be used.</p>
         </div>
       </div>
       <div class="cs-grid cs-ui-grid">
@@ -651,7 +628,7 @@
               </ul>
             </div>
           </div>
-          <figcaption>THE FEED — SORTED BY IMPACT, ARGUED WITH DAILY</figcaption>
+          <figcaption>THE FEED — SORTED BY IMPACT</figcaption>
         </figure>
         <figure class="cs-ui cs-ui-chat cs-reveal" data-ui-chat>
           <div class="cs-browser cs-wipe">
@@ -670,7 +647,7 @@
               <p class="cs-chat-a" data-text="Three results this sweep. The strongest is a trajectory-conditioning method that holds identity across long sequences — weights are OpenRAIL, code is Apache. Two earlier entries in the knowledge base report similar control at lower fidelity. [1][2][3]"></p>
             </div>
           </div>
-          <figcaption>SSE STREAMING — THE BACKEND NARRATES ITS SEARCH</figcaption>
+          <figcaption>SSE STREAMING — THE BACKEND COMMUNICATING ITS SEARCH</figcaption>
         </figure>
         <figure class="cs-ui cs-ui-lic cs-reveal">
           <div class="cs-browser cs-wipe">
@@ -693,43 +670,43 @@
                 <span class="cs-lic-tier">T4 NON-COMMERCIAL</span>
                 <span class="cs-lic-tier">T5 PROPRIETARY</span>
               </div>
-              <p class="cs-lic-note">Weights usable with use-based restrictions; code Apache-2.0. Five tiers, detected automatically — OpenRAIL handled as its own case, not filed under &ldquo;other&rdquo;.</p>
+              <p class="cs-lic-note">Weights usable with use-based restrictions, code Apache-2.0. Licenses are detected automatically and sorted into five tiers.</p>
             </div>
           </div>
-          <figcaption>LICENSE DETECTION — FIVE TIERS, READ AT A GLANCE</figcaption>
+          <figcaption>LICENSE DETECTION</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="cs-section">
       <div class="cs-head cs-reveal">
-        <span class="cs-kicker">06 — The Proof</span>
-        <h4 class="cs-h">Boring, on purpose</h4>
+        <span class="cs-kicker">05 — Infrastructure</span>
+        <h4 class="cs-h">How it runs</h4>
       </div>
       <div class="cs-grid">
         <div class="cs-col-main cs-reveal">
-          <p class="cs-body">The interesting parts are allowed to be interesting because the foundations aren&rsquo;t. Inference runs on vLLM over SLURM; every API shape exists once, in Pydantic, and generates its TypeScript twin; ingestion is async and rate-limit aware across all six sources.</p>
+          <p class="cs-body">The models run on vLLM on a SLURM cluster. Every API type is defined once in Pydantic, and the matching TypeScript types are generated from it. Ingestion is asynchronous and respects the rate limits of all six sources.</p>
         </div>
       </div>
       <div class="cs-stats cs-stats--proof">
         <div class="cs-stat cs-reveal"><span class="cs-stat-n"><span data-countup="322">322</span></span><span class="cs-stat-l">Tests in the suite</span></div>
-        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>06</span><span class="cs-stat-l">Hours between sweeps</span></div>
+        <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>06</span><span class="cs-stat-l">Hours between updates</span></div>
         <div class="cs-stat cs-reveal"><span class="cs-stat-n" data-roll>05</span><span class="cs-stat-l">License tiers detected</span></div>
       </div>
       <ul class="cs-details cs-details--proof">
         <li class="cs-detail cs-reveal">
           <div class="cs-detail-head">
             <span class="cs-detail-i">A</span>
-            <h5>Dual-write, one fate</h5>
+            <h5>Database and search index stay in sync</h5>
           </div>
-          <p class="cs-detail-body">Every record lands in SQLite and ChromaDB together — if the relational write fails, the vector write rolls back, so the search index can never believe something the database doesn&rsquo;t. Guarantees this boring are what let an agent fetch and ingest mid-answer with nobody holding its hand.</p>
+          <p class="cs-detail-body">Every entry is written to SQLite and to ChromaDB together. If the SQLite write fails, the ChromaDB write is rolled back, so the search index never holds an entry the database lacks. This matters because the chat can add entries by itself while answering a question.</p>
         </li>
         <li class="cs-detail cs-reveal">
           <div class="cs-detail-head">
             <span class="cs-detail-i">B</span>
-            <h5>It grades itself</h5>
+            <h5>Every answer is reviewed</h5>
           </div>
-          <p class="cs-detail-body">Each answer is followed by a structured critique pass — what was missing, what was weak, what should have been cited. Collected rather than discarded: a finetuning dataset for the next version of the system, written by the current one.</p>
+          <p class="cs-detail-body">After each answer, a second pass reviews it and records what was missing, what was weak and what should have been cited. The reviews are saved as training data for fine-tuning a later version of the system.</p>
         </li>
       </ul>
     </section>

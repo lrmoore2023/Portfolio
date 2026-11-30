@@ -15,7 +15,6 @@ const input = form.querySelector('input')
 const button = form.querySelector('button')
 const msg = $('[data-gate-msg]')
 const status = $('[data-gate-status]')
-const locks = $$('[data-gate-lock]')
 const helpHtml = msg.innerHTML
 
 initHeroScene(reducedMotion, $('.gate-canvas'))
@@ -60,14 +59,9 @@ function enter() {
   document.querySelector('.gate').classList.add('is-open')
   msg.textContent = 'Opening the portfolio.'
   const go = () => window.location.replace('/')
-  if (reducedMotion) { locks.forEach((l) => { l.textContent = 'Open' }); return go() }
+  if (reducedMotion) return go()
   const tl = gsap.timeline({ onComplete: go })
-  locks.forEach((l, i) => {
-    tl.to(l, { opacity: 0, duration: 0.14, ease: 'none' }, i * 0.09)
-      .add(() => { l.textContent = 'Open'; l.classList.add('is-open') }, i * 0.09 + 0.14)
-      .to(l, { opacity: 1, duration: 0.14, ease: 'none' }, i * 0.09 + 0.14)
-  })
-  tl.to('[data-gate-wipe]', { scaleY: 1, duration: 0.9, ease: 'power4.inOut' }, '+=0.25')
+  tl.to('[data-gate-wipe]', { scaleY: 1, duration: 0.9, ease: 'power4.inOut' }, 0.45)
 }
 
 form.addEventListener('submit', async (e) => {
